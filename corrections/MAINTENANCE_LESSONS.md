@@ -97,3 +97,10 @@
   stripped), because the bare enum could not say WHY the key was refused.
 - Fix needs the Director: a new Gemini key in Supabase secrets (only he
   handles keys); a second key from another Google project as backup.
+- 2026-12-12 deploy: first attempt returned 403 "account does not have the
+  necessary privileges" — the Director had logged the CLI into his IDSS
+  Supabase account (orgs IDSS123/idsssarajevo), which cannot see
+  qixpdeqjrkvfurqhzvtc. → After every `supabase login`, confirm the project
+  ref appears in `supabase projects list` before deploying.
+- Deployed key fallback; GEMINI_API_KEY_1 + _2 present; live EN/BS/DE answers
+  in 1.0–3.2 s; site-health run green.
