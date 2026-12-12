@@ -81,6 +81,8 @@ jobs:
             -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d "$body")
           echo "Resend status: $code"
           if [ "$code" != "200" ]; then
+            # Resend's own error name/message only (never the key).
+            jq -r '"Resend says: \(.name // "") \(.message // "")"' /tmp/resend.json 2>/dev/null || true
             echo "::error::Alert email could not be sent (Resend HTTP $code)."
             exit 1
           fi
