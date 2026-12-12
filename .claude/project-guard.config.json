@@ -28,6 +28,15 @@
     {
       "pattern": "onboarding@resend\\.dev",
       "reason": "Resend test sender only delivers to the account owner — use the EMAIL_FROM secret (verified domain)"
+    },
+    {
+      "pattern": "postgres(ql)?://[^:/\\s]+:[^@\\s]+@",
+      "reason": "Database connection string with a password must never appear in a tracked file (Commander E-33)"
+    },
+    {
+      "pattern": "password\\s*[:=]\\s*[\"'][^\"'\\s]{6,}[\"']",
+      "flags": "i",
+      "reason": "Literal password must never appear in a tracked file (Commander E-33)"
     }
   ]
 }

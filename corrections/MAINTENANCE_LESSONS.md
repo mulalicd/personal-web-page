@@ -112,3 +112,14 @@
 - Commander v1.10.0 repeats the v1.6/v1.8.0 drift (uneven stamps, template
   missing new 🔴 rules) — third time; proposed a CI check instead of another
   manual fix (COMMANDER_UPGRADE_v1.10.0_PROPOSAL.md, awaiting approval).
+- Correction (Director, 2026-12-12): my Resend-key instructions omitted the
+  step that matters — binding the key to the sending DOMAIN (ai-studio.wiki).
+  First key: "domain is not verified". After the Director bound the domain:
+  "associated domain is not verified" → the key lives in a Resend account or
+  team where the domain is not verified (the site's working key is in another
+  one). C-12 breach: the omitted option was not named. → For any provider
+  key, name the account/team, the permission AND the resource it is bound
+  to, and how to see that resource is "Verified" before creating the key.
+- Commander v1.10.1 executed ("odobri oba"): drift check proven by a negative
+  test (broken copy → 2 errors, exit 1) and green on GitHub CI; project
+  pinned to v1.10.1.

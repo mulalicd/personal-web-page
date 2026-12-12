@@ -1,5 +1,5 @@
 # Commander Upgrade Proposal — personal-web-page v1.8.1 → v1.10.0
-Date: 2026-12-12 · Status: **AWAITING DIRECTOR APPROVAL** (Director said "da" to reviewing the upgrade; nothing applied)
+Date: 2026-12-12 · Status: **APPROVED and EXECUTED** (Director: "odobri oba", 2026-12-12) — Commander `v1.10.1` (commit ba90cae, AUDIT-013, CI drift check green); project pinned to v1.10.1
 
 Evidence: Commander tag `v1.10.0` (commit 13fcc95), COMMANDER_CHANGELOG v1.9.0 + v1.10.0,
 file-by-file comparison of this project's `.claude/` and `.github/workflows/project-guard.yml`
