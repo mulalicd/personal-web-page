@@ -4,23 +4,38 @@ name: Site health (daily)
 #  1. a database read — also keeps the free Supabase project from pausing
 #     (second keep-alive next to the Vercel cron /api/keepalive);
 #  2. a real chatbot answer — proves the Gemini key + model chain works.
-# A failed run makes GitHub email the repository's notification recipients.
-# Both values below are public by design (they ship in the browser bundle).
+# On failure an email goes straight to the Director via Resend (2026-12-12:
+# GitHub's own failure emails went to another account and a Gemini outage
+# stayed unnoticed for 14 days). Needs the repository secret RESEND_API_KEY.
+# The Supabase values below are public by design (they ship in the browser bundle).
 
 on:
   schedule:
     - cron: "30 7 * * *"
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test alert email (fails this run on purpose)"
+        type: boolean
+        default: false
 
 env:
   SUPABASE_URL: https://qixpdeqjrkvfurqhzvtc.supabase.co
   SUPABASE_PUBLISHABLE_KEY: sb_publishable_A6nGO5-zhtjPDiPgJl8YDg_41TAZg6W
   SITE_ORIGIN: https://mulalic.ai-studio.wiki
+  ALERT_TO: mulalic.davor@outlook.com
+  ALERT_FROM: "Davor Mulalić Web <noreply@ai-studio.wiki>"
 
 jobs:
   health:
     runs-on: ubuntu-latest
     steps:
+      - name: Test alert requested
+        if: ${{ inputs.test_alert }}
+        run: |
+          echo "FAILED_CHECK=TEST — ovo je probno upozorenje, sajt je u redu." >> "$GITHUB_ENV"
+          exit 1
+
       - name: Database reachable (keeps the project active)
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 \
@@ -28,6 +43,7 @@ jobs:
             "$SUPABASE_URL/rest/v1/cv_requests?select=id&limit=1")
           echo "REST status: $code"
           if [ "$code" != "200" ]; then
+            echo "FAILED_CHECK=Baza (Supabase) ne odgovara, HTTP $code. Ako je projekat pauziran: Supabase dashboard -> Restore project." >> "$GITHUB_ENV"
             echo "::error::Supabase is unreachable (HTTP $code). If the project is paused, restore it in the Supabase dashboard."
             exit 1
           fi
@@ -39,6 +55,32 @@ jobs:
             -d '{"messages":[{"role":"user","content":"In one sentence: what is Davor Mulalic current role?"}]}')
           echo "$out" | head -c 600
           if ! echo "$out" | grep -q '"text"'; then
+            code=$(echo "$out" | grep -o '"code":"[A-Z_]*"' | head -1)
+            echo "FAILED_CHECK=Chatbot ne odgovara ${code}. Najčešće: Gemini ključ odbijen (aistudio.google.com/apikey) ili Google preopterećen." >> "$GITHUB_ENV"
             echo "::error::The chatbot did not answer. Check Gemini keys/models (Supabase function logs)."
+            exit 1
+          fi
+
+      - name: Email the Director
+        if: ${{ failure() }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then
+            echo "::warning::RESEND_API_KEY secret is not set — no alert email sent."
+            exit 0
+          fi
+          reason="${FAILED_CHECK:-Neočekivana greška u provjeri.}"
+          body=$(jq -n --arg from "$ALERT_FROM" --arg to "$ALERT_TO" --arg reason "$reason" --arg url "$RUN_URL" --arg site "$SITE_ORIGIN" '{
+            from: $from, to: [$to],
+            subject: "UPOZORENJE: mulalic.ai-studio.wiki — provjera nije prošla",
+            text: ("Dnevna provjera sajta " + $site + " nije prošla.\n\nRazlog: " + $reason + "\n\nDetalji: " + $url + "\n\nPošaljite ovaj email Claudeu da ispita i popravi.")
+          }')
+          code=$(curl -s -o /tmp/resend.json -w "%{http_code}" --max-time 30 -X POST https://api.resend.com/emails \
+            -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d "$body")
+          echo "Resend status: $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Alert email could not be sent (Resend HTTP $code)."
             exit 1
           fi
