@@ -73,3 +73,27 @@
   → Proposed to the Director: lite first (PDL-005 change), not done unasked.
 - Director chose "lite prvi" (2026-11-20). First deploy attempt failed: Supabase CLI login expired again within ~1 hour (401) — 4th time in this project.
 - Deployed lite-first after re-login. Live, 6 questions (EN/BS/DE): full answer in 0.8–3.7 s (first incl. cold start), model start 0.45–0.99 s; every answer from gemini-flash-lite-latest. Before the fixes: 16–58 s.
+
+### 2026-11-20 — Session close
+- The Director asked for "the Google Drive URL" of his CV; the CV was never on
+  Google Drive (private Supabase Storage bucket `cv`, verified via
+  storage.objects). → Correct a wrong premise with the verified location
+  instead of inventing a URL.
+- After the Director closed the session, a docs-only push was refused by the
+  permission classifier; this entry stays uncommitted locally until the next
+  approved push.
+
+### 2026-12-12 — Chatbot down since 2026-11-29: Gemini key refused
+- Symptom (Director, 2026-12-12): "The assistant is temporarily unavailable".
+  Live: chat-assistant 503 `AI_REJECTED_PERMISSION_DENIED` in 0.9 s; DB 200.
+  `site-health.yml` failed EVERY day since 2026-11-29 (14 runs) — the alert
+  worked, but the email went to the GitHub account that last edited the
+  workflow, not to the Director, so nobody acted for two weeks.
+  → An alert is only as good as its recipient: verify who actually receives
+  it, and send it to the owner directly.
+- Code gap: a 401/403 on one key returned immediately — the other keys and
+  models were never tried. Now a refused key is skipped and the next key is
+  used (Deno test added). Google's short reason is logged (key-shaped tokens
+  stripped), because the bare enum could not say WHY the key was refused.
+- Fix needs the Director: a new Gemini key in Supabase secrets (only he
+  handles keys); a second key from another Google project as backup.

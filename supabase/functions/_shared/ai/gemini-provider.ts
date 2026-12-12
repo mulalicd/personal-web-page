@@ -104,6 +104,8 @@ export class GeminiProvider implements AIProvider {
    */
   /** Which model answered the last call and how long it took to start (no secrets). */
   lastCall: { model: string; ms: number; thinking: boolean } | null = null;
+  /** Keys Google refused (401/403) during this call; skipped for the remaining models. */
+  private readonly rejectedKeys = new Set<string>();
 
   private async open(body: GeminiRequestBody): Promise<Response> {
     const preferred = configuredModels();
@@ -111,7 +113,9 @@ export class GeminiProvider implements AIProvider {
     if (first.ok) return first.response;
     // Every preferred model failed: discover what Google offers today and try
     // the newest stable Flash models before giving up.
-    const discovered = (await discoverGeminiModels(this.apiKeys[0]))
+    const usableKey = this.apiKeys.find((key) => !this.rejectedKeys.has(key));
+    // Every key refused: no model can help, so skip discovery.
+    const discovered = (usableKey ? await discoverGeminiModels(usableKey) : [])
       .filter((model) => !preferred.includes(model))
       .slice(0, DISCOVERED_MODEL_LIMIT);
     if (discovered.length > 0) {
@@ -133,6 +137,7 @@ export class GeminiProvider implements AIProvider {
     for (const model of models) {
       const url = `${GEMINI_API_BASE}/${model}:streamGenerateContent?alt=sse`;
       for (const key of this.apiKeys) {
+        if (this.rejectedKeys.has(key)) continue;
         for (let attempt = 1; attempt <= 2; attempt++) {
           const thinking = !MODELS_WITHOUT_THINKING_CONTROL.has(model);
           const started = Date.now();
@@ -167,11 +172,21 @@ export class GeminiProvider implements AIProvider {
             attempt--;
             continue;
           }
+          if (response.status === 401 || response.status === 403) {
+            // This KEY is refused (revoked, disabled, flagged as leaked, API
+            // turned off). Another key may still work — outage 2026-11-29: one
+            // refused key took the whole chatbot down for two weeks.
+            this.rejectedKeys.add(key);
+            console.warn(JSON.stringify({ level: "warn", location: "GeminiProvider", model, keyRejected: response.status }));
+            if (last) await last.body?.cancel();
+            last = response;
+            break;
+          }
           const overloaded = response.status >= 500;
           const tryNext = overloaded || response.status === 429 || response.status === 404;
           console.warn(JSON.stringify({ level: "warn", location: "GeminiProvider", model, status: response.status, attempt }));
           if (!tryNext) {
-            // 400/403: a key or request problem — no other model will fix it.
+            // 400: a request problem — no other model or key will fix it.
             if (last) await last.body?.cancel();
             return { ok: false, response };
           }
@@ -202,8 +217,11 @@ export class GeminiProvider implements AIProvider {
 
     if (!response.ok || !response.body) {
       // Log status + allowlisted error status only; never the key or request (E-8).
-      const errorBody = (await response.json().catch(() => null)) as { error?: { status?: string } } | null;
-      const detail = `Gemini HTTP ${response.status} ${errorBody?.error?.status ?? ""}`.trim();
+      const errorBody = (await response.json().catch(() => null)) as { error?: { status?: string; message?: string } } | null;
+      // Google's short reason (e.g. "API key was reported as leaked") — server log only,
+      // any key-shaped token removed, capped in length (E-8).
+      const reason = (errorBody?.error?.message ?? "").replace(/AIza[0-9A-Za-z_-]+/g, "[key]").slice(0, 160);
+      const detail = `Gemini HTTP ${response.status} ${errorBody?.error?.status ?? ""} ${reason}`.trim();
       const providerStatus = errorBody?.error?.status?.replace(/[^A-Z_]/g, "") || undefined;
       if (response.status === 429) throw new AIProviderError(detail, "RATE_LIMITED", providerStatus);
       // 4xx = our request/key/model is wrong (fix config); 5xx = provider outage (wait).

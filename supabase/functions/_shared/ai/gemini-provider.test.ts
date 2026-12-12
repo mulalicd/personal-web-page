@@ -31,6 +31,28 @@ function fakeGoogle(liveModel: string, calls: string[]): typeof fetch {
   }) as typeof fetch;
 }
 
+Deno.test("a refused key (403) moves on to the next key instead of failing", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+    const key = new Headers(init?.headers).get("x-goog-api-key");
+    if (key === "refused-key") {
+      return Promise.resolve(Response.json({ error: { status: "PERMISSION_DENIED" } }, { status: 403 }));
+    }
+    const sse = 'data: {"candidates":[{"content":{"parts":[{"text":"Answer with the second key"}]}}]}\n\n';
+    return Promise.resolve(new Response(sse, { status: 200 }));
+  }) as typeof fetch;
+  try {
+    const provider = new GeminiProvider(["refused-key", "good-key"]);
+    let text = "";
+    for await (const chunk of provider.streamChat("system", [{ role: "user", content: "hi" }], { maxTokens: 64, temperature: 0.3 })) {
+      text += chunk;
+    }
+    assert(text === "Answer with the second key", `unexpected answer: ${text}`);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 Deno.test("falls back to the newest stable Flash model when every preferred model is retired", async () => {
   const calls: string[] = [];
   const realFetch = globalThis.fetch;
