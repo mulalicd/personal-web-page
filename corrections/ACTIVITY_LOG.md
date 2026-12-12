@@ -97,3 +97,5 @@
 - [2026-12-12 11:49] Edit: supabase\functions\_shared\ai\gemini-provider.ts
 - [2026-12-12 11:49] Edit: supabase\functions\_shared\ai\gemini-provider.ts
 - [2026-12-12 11:49] Edit: supabase\functions\_shared\ai\gemini-provider.test.ts
+- [2026-12-12 12:04] Write: .github\workflows\site-health.yml
+- [2026-12-12 12:07] Write: COMMANDER_UPGRADE_v1.10.0_PROPOSAL.md

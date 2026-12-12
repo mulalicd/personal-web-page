@@ -104,3 +104,11 @@
   ref appears in `supabase projects list` before deploying.
 - Deployed key fallback; GEMINI_API_KEY_1 + _2 present; live EN/BS/DE answers
   in 1.0–3.2 s; site-health run green.
+
+### 2026-12-12 — Direct alert + Commander v1.10.0 review
+- site-health.yml now emails the Director via Resend on failure (repo secret
+  RESEND_API_KEY, entered by the Director) with a `test_alert` input to prove
+  the path end to end. Normal run verified green (alert step skipped).
+- Commander v1.10.0 repeats the v1.6/v1.8.0 drift (uneven stamps, template
+  missing new 🔴 rules) — third time; proposed a CI check instead of another
+  manual fix (COMMANDER_UPGRADE_v1.10.0_PROPOSAL.md, awaiting approval).
