@@ -120,6 +120,14 @@
   one). C-12 breach: the omitted option was not named. → For any provider
   key, name the account/team, the permission AND the resource it is bound
   to, and how to see that resource is "Verified" before creating the key.
+- Root cause of the Resend 400: the account `mulalic71` holds a STALE copy of
+  ai-studio.wiki (its DKIM ends `…Sem0Q3MEHjQIDAQAB` — the record deleted in
+  September; SPF in the old amazonses format), while DNS and the site use the
+  newer registration in another Resend account. Proven by comparing the
+  dashboard DKIM value with the live DNS TXT. Key recreated in the right
+  account → test alert: Resend 200; normal run green, alert step skipped.
+  → When a provider says "domain not verified" but production mail works,
+  compare the dashboard records with live DNS before touching DNS.
 - Commander v1.10.1 executed ("odobri oba"): drift check proven by a negative
   test (broken copy → 2 errors, exit 1) and green on GitHub CI; project
   pinned to v1.10.1.
