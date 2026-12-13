@@ -24,6 +24,23 @@ export function splitHeadline(name: string): [string, string] {
   return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
 }
 
+/** Headline size cap and the share of the card width the longest line may use. */
+const HEADLINE_MAX_CQW = 11;
+const HEADLINE_WIDTH_SHARE = 88;
+/** Average width of an uppercase Oswald 600 glyph, in em. */
+const CONDENSED_GLYPH_EM = 0.5;
+
+/**
+ * Font size for the two headline lines: as large as the cap allows, smaller
+ * when the longest line would not fit the card (container units).
+ * @returns CSS font-size, e.g. "11cqw".
+ */
+export function headlineFontSize(lines: readonly string[]): string {
+  const longest = Math.max(...lines.map((line) => line.length), 1);
+  const fit = HEADLINE_WIDTH_SHARE / (CONDENSED_GLYPH_EM * longest);
+  return `${Math.min(HEADLINE_MAX_CQW, Math.round(fit * 10) / 10)}cqw`;
+}
+
 /** "Built with" text: at most `max` tools, then "+N". */
 export function builtWithLabel(tools: readonly string[], max = 4): string {
   const shown = tools.slice(0, max).join(" · ");

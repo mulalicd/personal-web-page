@@ -193,3 +193,21 @@
   only the bottom gradient.
 - The existing portfolio cards are clickable <div>s (not keyboard
   reachable); the poster card is a real <button>. Stage B fixes this for all.
+
+### 2026-12-13 — Poster cards, Stage B (all cards)
+- A Parent Guide start page shows a child's photo. Whether stock or a real
+  pupil is unknowable from the page, so it was not used; the guide's opened
+  text view (welcome letter) was captured instead and reported.
+- CDP capture script hung: the WebSocket opened during a sleep before the
+  "open" listener existed. → Check readyState before awaiting "open".
+- axe gave false contrast failures when the theme was toggled by flipping the
+  class at runtime (colours mid-transition, white card backgrounds) and on
+  elements caught mid fade-in. → Run axe on a fresh page load per theme,
+  after scrolling, twice; only failures that repeat are real. One real,
+  pre-existing failure was found that way: the Volunteering "Active" badge
+  (2.64:1, light) → accent-strong token.
+- Long names (e.g. "ISO 9001:2015 quality management system with audit
+  trail") broke a fixed headline size; the size is now computed from the
+  longest line (headlineFontSize), capped at 11cqw.
+- "Built with" verified per live app from bundle markers and Server header;
+  GitHub Pages apps show only "GitHub Pages" (no framework marker visible).

@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowUpRight, Lock } from "lucide-react";
 import { PosterCard } from "@/components/PosterCard";
+import { splitHeadline } from "@/lib/poster";
 import { profile } from "@/content/profile";
 import type { AiApp } from "@/types";
 
@@ -33,16 +33,9 @@ export function AiAtWorkSection() {
             {groups.map((group) => (
               <div key={group.title}>
                 <h3 className="text-lg font-semibold text-foreground mb-4">{group.title}</h3>
-                {/* A group with a spotlight card stays at 3 columns: 4 columns left holes beside the 2-row card. */}
-                <ul
-                  className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-4 ${
-                    group.apps.some((app) => app.spotlight) ? "" : "2xl:grid-cols-4"
-                  }`}
-                >
+                <ul className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
                   {group.apps.map((app) => (
-                    // A square poster card spans two rows, so its neighbours stack beside it
-                    // instead of one stretched row (2026-12-13).
-                    <li key={app.name} className={app.spotlight ? "sm:row-span-2" : undefined}>
+                    <li key={app.name}>
                       <AppCard app={app} />
                     </li>
                   ))}
@@ -62,52 +55,35 @@ export function AiAtWorkSection() {
   );
 }
 
-/** Poster card for an "AI at work" app (Director, 2026-12-13). */
-function AppPosterCard({ app }: { app: AiApp & { spotlight: NonNullable<AiApp["spotlight"]> } }) {
+/**
+ * Every "AI at work" app as a poster card (Director, 2026-12-13): public apps
+ * show a black-and-white screenshot of their own start page and verified
+ * "Built with" tools; internal systems show no photo and a lock; the portrait
+ * appears only on the AISBP card.
+ */
+function AppCard({ app }: { app: AiApp }) {
+  const poster = app.poster ?? {};
   const description = `${app.description.charAt(0).toLowerCase()}${app.description.slice(1)}`;
+  const headline = poster.headline ?? splitHeadline(app.name);
+  // When the headline is not the name itself, the subtitle carries the name.
+  const subtitle = poster.headline
+    ? `${app.name} · ${description}${app.note ? ` (${app.note})` : ""}`
+    : `${app.description}${app.note ? ` (${app.note})` : ""}`;
+  const image = poster.portrait
+    ? { src: "/davor-portrait.webp", alt: "Davor Mulalić, black-and-white portrait", focus: "top" as const, side: true }
+    : poster.image
+      ? { src: poster.image, alt: `${app.name} — start page`, focus: "top" as const, screenshot: true }
+      : undefined;
+
   return (
     <PosterCard
-      headline={app.spotlight.headline}
-      subtitle={`${app.name} · ${description}${app.note ? ` (${app.note})` : ""}`}
-      builtWith={app.spotlight.builtWith}
-      image={
-        app.spotlight.portrait
-          ? { src: "/davor-portrait.webp", alt: "Davor Mulalić, black-and-white portrait", focus: "top", side: true }
-          : undefined
-      }
+      headline={headline}
+      subtitle={subtitle}
+      tools={poster.builtWith}
+      toolsLabel="Built with"
+      locked={!app.url}
+      image={image}
       href={app.url}
     />
-  );
-}
-
-function AppCard({ app }: { app: AiApp }) {
-  if (app.spotlight && app.url) return <AppPosterCard app={{ ...app, spotlight: app.spotlight }} />;
-  const body = (
-    <>
-      <div className="flex items-start justify-between gap-3">
-        <p className="font-semibold text-foreground leading-snug">{app.name}</p>
-        {app.url ? (
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        ) : (
-          <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-        )}
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">{app.description}</p>
-      {app.note && <p className="mt-1 text-xs text-muted-foreground">({app.note})</p>}
-    </>
-  );
-  const cardClass = "block h-full rounded-xl border border-border bg-card p-5 transition-colors";
-
-  if (!app.url) return <div className={cardClass}>{body}</div>;
-  return (
-    <a
-      href={app.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${cardClass} hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
-    >
-      {body}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
   );
 }

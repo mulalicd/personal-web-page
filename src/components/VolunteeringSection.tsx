@@ -77,7 +77,7 @@ export function VolunteeringSection() {
                     </div>
                     <div className="flex-1">
                       {item.active && (
-                        <span className="inline-block px-2 py-0.5 bg-accent/10 text-accent rounded text-xs font-medium mb-1">
+                        <span className="inline-block px-2 py-0.5 bg-accent/10 text-[hsl(var(--accent-strong))] rounded text-xs font-medium mb-1">
                           Active
                         </span>
                       )}

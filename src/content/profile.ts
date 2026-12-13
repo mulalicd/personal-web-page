@@ -181,6 +181,9 @@ export const profile: Profile = {
     },
   ],
 
+  // Poster cards (Director, 2026-12-13): screenshots = the app's own public start page in
+  // black-and-white, checked for personal data (Parent Guide: the guide's opened text view,
+  // because the start page shows a child's photo). Internal systems: no photo, lock icon.
   // Mandate v4.2 §6.2 (2026-12-13). Every PUBLIC link was opened on 2026-12-13 and
   // checked for personal data of staff, students, parents or clients: none found.
   // The timetable app is not linked (needs the Director's approval).
@@ -196,32 +199,41 @@ export const profile: Profile = {
             description: "50 business problems in 10 industries, simulation or your own data",
             url: "https://aisbpwa.ai-studio.wiki/",
             note: "login after purchase",
-            // Poster card (Director, 2026-12-13). Built with: verified 2026-12-13 in the live app's
-            // bundle (react-dom, supabase createClient) and response headers (Server: Vercel).
-            spotlight: { headline: ["50 problems", "10 industries"], portrait: true, builtWith: ["React", "Supabase", "Vercel"] },
+            // Built with: verified 2026-12-13 in the live app's bundle (react-dom, supabase
+            // createClient) and response headers (Server: Vercel). Portrait ONLY here.
+            poster: { headline: ["50 problems", "10 industries"], portrait: true, builtWith: ["React", "Supabase", "Vercel"] },
           },
           {
             name: "The Leadership Matrix™",
             description: "AI-generated crisis simulations with an AI coach",
             url: "https://lm.ai-studio.wiki/",
+            // Built with: verified 2026-12-13 on the live app (bundle markers and Server header).
+            poster: { image: "/ai-at-work/leadership-matrix.webp", builtWith: ["React", "Supabase", "Vercel"] },
           },
           {
             name: "BGT – Business Governance Tool",
             description: "Turns 5 plain questions into one structured prompt",
             url: "https://bgt.ai-studio.wiki/",
-            // Poster card (Director, 2026-12-13; no portrait). Built with: verified 2026-12-13 in the
-            // live app (_next/static + react-dom in the bundle, Server: Vercel).
-            spotlight: { headline: ["Governance", "in 5 questions"], builtWith: ["Next.js", "React", "Vercel"] },
+            // Built with: verified 2026-12-13 in the live app (_next/static + react-dom, Server: Vercel).
+            poster: {
+              headline: ["Governance", "in 5 questions"],
+              image: "/ai-at-work/bgt.webp",
+              builtWith: ["Next.js", "React", "Vercel"],
+            },
           },
           {
             name: "Vibe-Coding Journal",
             description: "Daily intelligence digest, university, dictionary and prompt school",
             url: "https://vbj.ai-studio.wiki/",
+            // Built with: verified 2026-12-13 on the live app (bundle markers and Server header).
+            poster: { image: "/ai-at-work/vibe-coding-journal.webp", builtWith: ["Next.js", "React", "Vercel"] },
           },
           {
             name: "Clinical Predict AI",
             description: "Clinical decision-support demo",
             url: "https://vitalguard-ai.vercel.app/",
+            // Built with: verified 2026-12-13 on the live app (bundle markers and Server header).
+            poster: { image: "/ai-at-work/clinical-predict.webp", builtWith: ["React", "Supabase", "Vercel"] },
           },
         ],
       },
@@ -235,9 +247,25 @@ export const profile: Profile = {
           { name: "Staff-cover (substitution) and timetabling systems", description: "Internal" },
           { name: "Monthly reporting systems", description: "Internal · teachers to parents, specialists to director" },
           { name: "Library / inventory with ISBN scan", description: "Internal" },
-          { name: "Competitions database", description: "Public", url: "https://idss123a.github.io/TAKMICENJA" },
-          { name: "Exam-preparation trainer", description: "Public", url: "https://idss-ege-eksterna.vercel.app" },
-          { name: "Parent Guide 2026/27", description: "Public", url: "https://parent-guide-murex.vercel.app" },
+          // Built with: verified 2026-12-13 on each live app (Server header; framework markers where present).
+          {
+            name: "Competitions database",
+            description: "Public",
+            url: "https://idss123a.github.io/TAKMICENJA",
+            poster: { image: "/ai-at-work/competitions.webp", builtWith: ["GitHub Pages"] },
+          },
+          {
+            name: "Exam-preparation trainer",
+            description: "Public",
+            url: "https://idss-ege-eksterna.vercel.app",
+            poster: { image: "/ai-at-work/exam-trainer.webp", builtWith: ["Next.js", "React", "Vercel"] },
+          },
+          {
+            name: "Parent Guide 2026/27",
+            description: "Public",
+            url: "https://parent-guide-murex.vercel.app",
+            poster: { image: "/ai-at-work/parent-guide.webp", builtWith: ["React", "Vercel"] },
+          },
         ],
       },
       {
@@ -247,6 +275,8 @@ export const profile: Profile = {
             name: "Diver handbook with calculators and quizzes (KVS Scuba)",
             description: "Public",
             url: "https://kvsscubasarajevo-sketch.github.io/dive-handbook",
+            // Built with: verified 2026-12-13 on the live app (bundle markers and Server header).
+            poster: { image: "/ai-at-work/diver-handbook.webp", builtWith: ["GitHub Pages"] },
           },
         ],
       },
@@ -645,10 +675,6 @@ export const profile: Profile = {
     "Portfolio section: 20 AI-powered web application concepts and 40 advanced AI prompt engineering solutions " +
     "across 10+ industries (healthcare, banking, retail, manufacturing, education, energy, legal, HR, hospitality, " +
     "insurance, transport/logistics, finance and more).",
-
-  // Poster cards in the portfolio (Director, 2026-12-13: visuals unfrozen, texts frozen).
-  // Stage A: one sample; Stage B (all cards) awaits approval.
-  portfolioPosterIds: [1],
 
   // Portfolio cards: texts frozen (P-2.4); moved verbatim from PortfolioSection.tsx on 2026-12-13.
   portfolio: {

@@ -88,12 +88,15 @@ export interface AiApp {
   url?: string;
   /** Extra note shown next to the link, e.g. "login after purchase". */
   note?: string;
-  /** Poster-style card (Director, 2026-12-13): two headline lines, shown uppercase. */
-  spotlight?: {
-    headline: [string, string];
+  /** Poster card settings (Director, 2026-12-13). Every app is shown as a poster card. */
+  poster?: {
+    /** Two headline lines; default = the name split in two. */
+    headline?: [string, string];
     /** Only the AISBP card uses the portrait (Director, 2026-12-13). */
     portrait?: boolean;
-    /** Only tools verified in the repo, the live app or its data; omit if none. */
+    /** Black-and-white screenshot of the app's own public start page. */
+    image?: string;
+    /** Only tools verified on the live app; omit if none. */
     builtWith?: string[];
   };
 }
@@ -251,7 +254,5 @@ export interface Profile {
   };
   portfolioSummary: string;
   portfolio: { apps: PortfolioApp[]; prompts: PortfolioPrompt[] };
-  /** Portfolio card ids shown as poster cards (Stage A: one sample). */
-  portfolioPosterIds: number[];
   testimonials: Testimonial[];
 }

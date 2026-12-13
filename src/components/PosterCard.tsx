@@ -1,16 +1,19 @@
 import type { ReactNode } from "react";
+import { Lock } from "lucide-react";
 import { DMLogo } from "@/components/DMLogo";
-import { builtWithLabel } from "@/lib/poster";
+import { builtWithLabel, headlineFontSize } from "@/lib/poster";
 
 export interface PosterImage {
   src: string;
   alt: string;
   srcSet?: string;
   sizes?: string;
-  /** "top" keeps a face in frame (portrait); default centres the photo. */
+  /** "top" keeps a face or a page header in frame; default centres the photo. */
   focus?: "top" | "center";
-  /** The portrait sits on one side; other photos fill the card. */
+  /** The portrait sits on one side; other images fill the card. */
   side?: boolean;
+  /** App screenshots carry their own large text: a stronger tint keeps the headline readable. */
+  screenshot?: boolean;
 }
 
 interface PosterCardProps {
@@ -20,10 +23,14 @@ interface PosterCardProps {
   eyebrow?: string;
   /** What problem it solves. */
   subtitle: string;
-  /** Only tools that can be verified; omit the prop when none can. */
-  builtWith?: readonly string[];
+  /** Tools line; omit when nothing can be verified. */
+  tools?: readonly string[];
+  /** "Built with" for live apps, "Stack" for portfolio concepts (Director, 2026-12-13). */
+  toolsLabel?: "Built with" | "Stack";
+  /** Internal system: lock icon, no link. */
+  locked?: boolean;
   image?: PosterImage;
-  /** Link target (opens in a new tab). Use either href or onClick. */
+  /** Link target (opens in a new tab). Use href, onClick, or neither (static card). */
   href?: string;
   onClick?: () => void;
 }
@@ -52,12 +59,14 @@ function CubePattern() {
 }
 
 /**
- * Poster-style card (Director decision 2026-12-13, pilot BGT): square,
- * black-and-white image, navy-to-black overlay, condensed two-line headline,
- * subtitle, optional "Built with" line, DM logo, cube pattern. Dark in both
- * themes; text sizes follow the card width (container units).
+ * Poster-style card (Director decision 2026-12-13): square, black-and-white
+ * image, navy-to-black overlay, condensed two-line headline, subtitle, tools
+ * line, DM logo, cube pattern. Dark in both themes by design; type sizes follow
+ * the card width (container units) with readable minimums.
  */
-export function PosterCard({ headline, eyebrow, subtitle, builtWith, image, href, onClick }: PosterCardProps) {
+export function PosterCard({
+  headline, eyebrow, subtitle, tools, toolsLabel = "Built with", locked, image, href, onClick,
+}: PosterCardProps) {
   const body: ReactNode = (
     <>
       {image && (
@@ -75,33 +84,46 @@ export function PosterCard({ headline, eyebrow, subtitle, builtWith, image, href
           } ${image.focus === "top" ? "object-top" : "object-center"}`}
         />
       )}
-      {/* Navy-to-black overlay. Side portrait: solid navy on the text side. Full-bleed
-          photo: a light navy tint only, so the photo stays visible above the text. */}
+      {/* Navy-to-black overlay. Side portrait or no image: solid navy on the text side.
+          Full-bleed image: a navy tint only, so the image stays visible above the text. */}
       {image && !image.side ? (
-        <div className="absolute inset-0 bg-[#0a1a33]/35" aria-hidden="true" />
+        <div className={`absolute inset-0 ${image.screenshot ? "bg-[#0a1a33]/70" : "bg-[#0a1a33]/45"}`} aria-hidden="true" />
       ) : (
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a33] via-[#0a1a33]/80 to-transparent" aria-hidden="true" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#03060c] via-[#03060c]/75 via-45% to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#03060c] via-[#03060c]/80 via-50% to-transparent" aria-hidden="true" />
       <CubePattern />
       <span className="absolute right-[4%] top-[4%]" aria-hidden="true">
         <DMLogo size={36} />
       </span>
+      {locked && (
+        <span className="absolute left-[5%] top-[5%] inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-white">
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+          Internal
+        </span>
+      )}
 
       <div className="absolute inset-x-0 bottom-0 p-[6%] text-left">
         {eyebrow && (
-          <p className="mb-[2cqw] text-[3.2cqw] font-semibold uppercase tracking-[0.18em] text-white/70">{eyebrow}</p>
+          <p className="mb-[2cqw] text-[length:max(0.625rem,3.2cqw)] font-semibold uppercase tracking-[0.18em] text-white/75">
+            {eyebrow}
+          </p>
         )}
-        {/* Sized to the card's width (cqw), so the lines fit at every card size. */}
-        <p className="font-condensed text-[11cqw] font-semibold uppercase leading-[0.92] tracking-tight">
+        {/* Font size from the longest line, so both lines fit the card at every width. */}
+        <p
+          className="font-condensed font-semibold uppercase leading-[0.92] tracking-tight"
+          style={{ fontSize: headlineFontSize(headline) }}
+        >
           <span className="block text-white">{headline[0]}</span>
           {/* Crimson: ≥ 3:1 on the near-black base — enough for text this large (WCAG AA). */}
           {headline[1] && <span className="block text-[#e0173f]">{headline[1]}</span>}
         </p>
-        <p className="mt-[3cqw] max-w-[88%] text-[3.6cqw] leading-snug text-white/90 line-clamp-4">{subtitle}</p>
-        {builtWith && builtWith.length > 0 && (
-          <p className="mt-[2.5cqw] text-[3cqw] text-white/70">
-            <span className="font-semibold text-white/85">Built with</span> {builtWithLabel(builtWith)}
+        <p className="mt-[3cqw] max-w-[90%] text-[length:max(0.75rem,3.6cqw)] leading-snug text-white/90 line-clamp-3">
+          {subtitle}
+        </p>
+        {tools && tools.length > 0 && (
+          <p className="mt-[2.5cqw] text-[length:max(0.6875rem,3cqw)] text-white/75">
+            <span className="font-semibold text-white/90">{toolsLabel}</span> {builtWithLabel(tools)}
           </p>
         )}
       </div>
@@ -120,9 +142,12 @@ export function PosterCard({ headline, eyebrow, subtitle, builtWith, image, href
       </a>
     );
   }
-  return (
-    <button type="button" onClick={onClick} className={frame}>
-      {body}
-    </button>
-  );
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={frame}>
+        {body}
+      </button>
+    );
+  }
+  return <div className={frame}>{body}</div>;
 }

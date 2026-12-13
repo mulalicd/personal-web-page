@@ -1,12 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import { 
-  Sparkles, Lightbulb, ArrowUpRight, Search
+  Sparkles, Lightbulb, Search
 } from "lucide-react";
 import { PortfolioFilter } from "./PortfolioFilter";
 import { PortfolioDetailCard } from "./PortfolioDetailCard";
 import { getPortfolioImage, getPortfolioSrcSet } from "./portfolioImages";
-import { FloatingCard } from "./FloatingCard";
 import { useAfterLoadIdle } from "@/hooks/useAfterLoadIdle";
 import { PosterCard } from "./PosterCard";
 import { splitHeadline } from "@/lib/poster";
@@ -21,7 +20,6 @@ const CARD_IMAGE_SIZES = "(min-width: 1536px) 18vw, (min-width: 1280px) 23vw, (m
 // Portfolio data (frozen texts, P-2.4) lives in profile.ts since 2026-12-13.
 const webApps = profile.portfolio.apps;
 const aiPrompts = profile.portfolio.prompts;
-const posterIds = new Set(profile.portfolioPosterIds);
 
 // Collect all unique industries
 const allIndustries = [...new Set([
@@ -115,32 +113,9 @@ export const PortfolioSection = () => {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
               <AnimatePresence mode="popLayout">
-                {filteredApps.map((app) =>
-                  posterIds.has(app.id) ? (
-                    // Poster card (Director, 2026-12-13): visuals only, texts from the same data.
-                    <motion.div
-                      key={app.id}
-                      layout
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <PosterCard
-                        headline={splitHeadline(app.name)}
-                        eyebrow={app.industry}
-                        subtitle={app.problem}
-                        builtWith={app.techStack}
-                        image={{
-                          src: getPortfolioImage(app.id),
-                          srcSet: getPortfolioSrcSet(app.id),
-                          sizes: CARD_IMAGE_SIZES,
-                          alt: app.name,
-                        }}
-                        onClick={() => setSelectedItem({ type: "app", ...app })}
-                      />
-                    </motion.div>
-                  ) : (
+                {filteredApps.map((app) => (
+                  // Poster card (Director, 2026-12-13): visuals only — texts from the same data;
+                  // a real button, so every card is keyboard accessible.
                   <motion.div
                     key={app.id}
                     layout
@@ -148,52 +123,23 @@ export const PortfolioSection = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-card rounded-xl border border-border/50 overflow-hidden hover:border-primary/30 hover:shadow-card transition-all duration-300 cursor-pointer group"
-                    onClick={() => setSelectedItem({ type: "app", ...app })}
                   >
-                    <FloatingCard intensity={8}>
-                      {/* Thumbnail */}
-                      <div className="aspect-[16/10] bg-muted/30 relative overflow-hidden">
-                        <img
-                          src={getPortfolioImage(app.id)}
-                          srcSet={getPortfolioSrcSet(app.id)}
-                          sizes={CARD_IMAGE_SIZES}
-                          width={800}
-                          height={500}
-                          alt={app.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                        <div className="absolute top-2 right-2 px-2 py-0.5 bg-card/90 backdrop-blur-sm rounded-md text-[0.625rem] font-medium text-primary border border-border/50">
-                          {app.industry}
-                        </div>
-                      </div>
-
-                      <div className="p-4">
-                        <div className="flex items-start justify-between gap-2">
-                          <h4 className="font-semibold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
-                            {app.name}
-                          </h4>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">{app.solution}</p>
-                        <div className="flex flex-wrap gap-1 mt-2">
-                          {app.techStack.slice(0, 3).map((tech) => (
-                            <span key={tech} className="px-1.5 py-0.5 bg-muted rounded text-[0.5625rem] font-medium text-muted-foreground">
-                              {tech}
-                            </span>
-                          ))}
-                          {app.techStack.length > 3 && (
-                            <span className="px-1.5 py-0.5 text-[0.5625rem] text-muted-foreground">
-                              +{app.techStack.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </FloatingCard>
+                    <PosterCard
+                      headline={splitHeadline(app.name)}
+                      eyebrow={app.industry}
+                      subtitle={app.problem}
+                      tools={app.techStack}
+                      toolsLabel="Stack"
+                      image={{
+                        src: getPortfolioImage(app.id),
+                        srcSet: getPortfolioSrcSet(app.id),
+                        sizes: CARD_IMAGE_SIZES,
+                        alt: app.name,
+                      }}
+                      onClick={() => setSelectedItem({ type: "app", ...app })}
+                    />
                   </motion.div>
-                  ),
-                )}
+                ))}
               </AnimatePresence>
             </div>
           </div>
@@ -220,46 +166,21 @@ export const PortfolioSection = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-card rounded-xl border border-border/50 overflow-hidden hover:border-accent/30 hover:shadow-card transition-all duration-300 cursor-pointer group"
-                    onClick={() => setSelectedItem({ type: "prompt", ...prompt })}
                   >
-                    <FloatingCard intensity={8}>
-                      {/* Thumbnail */}
-                      <div className="aspect-[16/10] bg-muted/20 relative overflow-hidden">
-                        <img
-                          src={getPortfolioImage(prompt.id)}
-                          srcSet={getPortfolioSrcSet(prompt.id)}
-                          sizes={CARD_IMAGE_SIZES}
-                          width={800}
-                          height={500}
-                          alt={prompt.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                        <div className="absolute top-2 right-2 px-2 py-0.5 bg-card/90 backdrop-blur-sm rounded-md text-[0.625rem] font-medium text-accent border border-border/50">
-                          {prompt.industry}
-                        </div>
-                      </div>
-
-                      <div className="p-4">
-                        <h4 className="font-semibold text-foreground text-sm mb-1.5 group-hover:text-accent transition-colors leading-tight">
-                          {prompt.title}
-                        </h4>
-                        <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{prompt.description}</p>
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {prompt.techStack.slice(0, 3).map((tech) => (
-                            <span key={tech} className="px-1.5 py-0.5 bg-muted rounded text-[0.5625rem] font-medium text-muted-foreground">
-                              {tech}
-                            </span>
-                          ))}
-                          {prompt.techStack.length > 3 && (
-                            <span className="px-1.5 py-0.5 text-[0.5625rem] text-muted-foreground">
-                              +{prompt.techStack.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </FloatingCard>
+                    <PosterCard
+                      headline={splitHeadline(prompt.title)}
+                      eyebrow={prompt.industry}
+                      subtitle={prompt.description}
+                      tools={prompt.techStack}
+                      toolsLabel="Stack"
+                      image={{
+                        src: getPortfolioImage(prompt.id),
+                        srcSet: getPortfolioSrcSet(prompt.id),
+                        sizes: CARD_IMAGE_SIZES,
+                        alt: prompt.title,
+                      }}
+                      onClick={() => setSelectedItem({ type: "prompt", ...prompt })}
+                    />
                   </motion.div>
                 ))}
               </AnimatePresence>
