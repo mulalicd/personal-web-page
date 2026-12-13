@@ -151,3 +151,9 @@
 - Public links were checked by reading the rendered pages AND the embedded
   data (competition database: only organisers' contacts; parent guide: only
   institutional emails/phones across all 25 sections).
+- 2026-12-13 release ("odobravam"): branch fast-forwarded to main (71fd907),
+  Vercel success; production checked live — new title, 11 sections, new
+  badge/buttons/form options, new OG image, 0 forbidden phrases in HTML and
+  bundle, no console errors. Chapter titles "The Builder"/"The Offer" went
+  live as proposed (approval covered the screenshots that showed them).
+  Supabase function redeploys are left to the Director by his instruction.
