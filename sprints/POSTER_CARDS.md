@@ -1,5 +1,5 @@
 # Poster cards (AI at work + Portfolio) — Director decisions 2026-12-13
-Status: **LIVE 2026-12-13** — `bgt-card-pilot` fast-forwarded to main (801e5d5), Vercel success; production verified (no "Available now"/"€16M", cards in both themes, contact form, console clean). Pending: Director redeploys `chat-assistant` (new IDSS subtitles in the chatbot).
+Status: **LIVE 2026-12-13** — `bgt-card-pilot` fast-forwarded to main (801e5d5), Vercel success; production verified (no "Available now"/"€16M", cards in both themes, contact form, console clean). `chat-assistant` redeployed by the Director 2026-12-14; live chatbot answer checked (uses the new IDSS subtitles).
 Decisions recorded in `CONSTITUTION.md` P-2.4 / P-3 (2026-12-13).
 
 ## Images — AI at work
