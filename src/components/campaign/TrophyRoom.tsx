@@ -42,7 +42,9 @@ function TrophyCard({ trophy, index }: { trophy: Trophy; index: number }) {
     if (!flipped) track("trophy_flipped", { source: trophy.rarity, result: "info" });
   };
 
-  const faceBase = `absolute inset-0 rounded-2xl p-4 [backface-visibility:hidden] bg-card ${rarity.frame}`;
+  // Both faces share one grid cell, so the card is as tall as its longer face:
+  // no scrolling back face (axe scrollable-region-focusable, 2026-12-13).
+  const faceBase = `relative [grid-area:1/1] rounded-2xl p-4 [backface-visibility:hidden] bg-card ${rarity.frame}`;
 
   return (
     <motion.button
@@ -55,10 +57,10 @@ function TrophyCard({ trophy, index }: { trophy: Trophy; index: number }) {
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: index * 0.08, type: "spring", stiffness: 160, damping: 18 }}
       whileHover={effectsEnabled ? { y: -4, scale: 1.015 } : undefined}
-      className={`group relative block w-full text-left [perspective:1000px] ${legendary ? "h-40" : "h-36"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl`}
+      className={`group relative block w-full text-left [perspective:1000px] ${legendary ? "min-h-40" : "min-h-36"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl`}
     >
       <motion.div
-        className="relative h-full w-full [transform-style:preserve-3d]"
+        className="relative grid h-full min-h-[inherit] w-full [transform-style:preserve-3d]"
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={effectsEnabled ? { type: "spring", stiffness: 140, damping: 18 } : { duration: 0 }}
       >
@@ -87,7 +89,7 @@ function TrophyCard({ trophy, index }: { trophy: Trophy; index: number }) {
         </div>
 
         {/* Back */}
-        <div className={`${faceBase} [transform:rotateY(180deg)] overflow-y-auto`}>
+        <div className={`${faceBase} [transform:rotateY(180deg)]`}>
           <p className="text-[0.625rem] font-bold uppercase tracking-[0.18em]" style={{ color: `hsl(var(${rarity.token}))` }}>
             Source · {trophy.period}
           </p>

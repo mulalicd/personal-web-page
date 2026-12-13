@@ -2,6 +2,8 @@ import { Navigation } from "@/components/Navigation";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
+import { AiAtWorkSection } from "@/components/AiAtWorkSection";
+import { HowIHelpSection } from "@/components/HowIHelpSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { BooksSection } from "@/components/BooksSection";
 import { AISBPSection } from "@/components/AISBPSection";
@@ -53,6 +55,12 @@ const IndexContent = () => {
         </ErrorBoundary>
         <ErrorBoundary sectionName="About">
           <AboutSection />
+        </ErrorBoundary>
+        <ErrorBoundary sectionName="AI at work">
+          <AiAtWorkSection />
+        </ErrorBoundary>
+        <ErrorBoundary sectionName="How I can help">
+          <HowIHelpSection />
         </ErrorBoundary>
         <ErrorBoundary sectionName="Experience">
           <ExperienceSection />

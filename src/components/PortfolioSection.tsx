@@ -138,13 +138,14 @@ export const PortfolioSection = () => {
           className="text-center mb-12"
         >
           <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
-            World-Class Portfolio
+            Portfolio
           </span>
+          {/* K1 (2026-12-13): title and intro changed; the cards stay frozen (P-2.4). */}
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             AI Solutions & Innovations
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            60+ real-world AI implementations across 10+ industries — from full-scale web applications to high-impact prompt engineering solutions.
+            60 AI solutions across 10+ industries: 20 web apps and 40 prompt solutions.
           </p>
         </motion.div>
 

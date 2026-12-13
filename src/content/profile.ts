@@ -16,11 +16,16 @@ import type { Profile } from "../types/index.ts";
 export const profile: Profile = {
   name: "Davor Mulalić",
   headline: "C-Level AI Leader",
-  roleLine: "C-Level AI Leader • CEO & Managing Director",
-  availability: "Available now for CEO / COO / Chief AI mandates",
+  // Mandate v4.2 (2026-12-13), Director decisions K2/K4/K5 — CONSTITUTION.md P-3.
+  roleLine: "C-Level Leader across 10 industries · Practical AI with measurable results · 25+ years in general management",
+  availability: "Selective advisory engagements · alongside my role as CEO of IDSS",
   intro:
-    "Expert in AI strategy, digital transformation, and building high-performing teams. " +
-    "I bridge the gap between traditional leadership and AI innovation to create sustainable growth.",
+    "For 25+ years I have led organisations at C-level across 10 industries: manufacturing, construction materials, " +
+    "logistics, sales, finance & banking, microfinance, medical & pharma, holding companies, NGOs and education. " +
+    "I know how businesses actually work, where the time and money leak, and how to fix it. Today I use AI to fix " +
+    "it faster: with AI coding tools I have personally built 35+ live web apps, from business-problem simulators " +
+    "and leadership tools to HR, finance, quality and scheduling systems. I help owners and managers in any " +
+    "industry do the same.",
   location: "Sarajevo, Bosnia and Herzegovina",
   email: "mulalic.davor@outlook.com",
   phoneDisplay: "+387 (0)61 787 331",
@@ -28,25 +33,27 @@ export const profile: Profile = {
   linkedinUrl: "https://www.linkedin.com/in/davormulalic/",
   websiteUrl: "https://mulalic.ai-studio.wiki",
 
+  // Director decision K5/Q2 (2026-12-13): the 10 industries, in the mandate's order.
+  // Used by the hero chips AND the "How I can help" strip.
   industries: [
-    "Education & EdTech",
-    "Finance & Banking",
     "Manufacturing",
-    "Micro Finance",
-    "Business Consulting",
+    "Construction materials",
+    "Logistics",
     "Sales",
-    "NGO",
-    "Project Management",
+    "Finance & Banking",
+    "Microfinance",
+    "Medical & Pharma",
     "Holding",
-    "Medical & Pharmaceutical",
+    "NGO",
+    "Education",
   ],
 
-  // Director decision 2026-09-26: €16M = operating income grew €12M → €16M (+33%).
+  // Mandate v4.2 §6.1 + Q1 (25+, not 29+). The old Xylon operating-income figure is withdrawn (K3).
   heroMetrics: [
     { value: "25+", label: "Years Experience", barPercentage: 85, color: "primary" },
-    { value: "€16M", label: "Operating Income (+33%)", barPercentage: 95, color: "accent" },
-    { value: "673%", label: "Net Profit Increase", barPercentage: 100, color: "purple" },
-    { value: "€11M+", label: "Contracts Secured", barPercentage: 75, color: "amber" },
+    { value: "10", label: "Industries", barPercentage: 80, color: "accent" },
+    { value: "35+", label: "Live web apps built", barPercentage: 100, color: "purple" },
+    { value: "€11M+", label: "Contracts secured", barPercentage: 75, color: "amber" },
   ],
 
   // Director decision 2026-09-26 (Sprint 02): three eras, one orbit each in the hero.
@@ -59,8 +66,8 @@ export const profile: Profile = {
   aboutParagraphs: [
     "Executive Leader and expert in AI Strategy and Digital Transformation with over 25 years of experience " +
       "driving growth, innovation, and operational excellence. In my roles as CEO and Managing Director, I have a " +
-      "proven track record of delivering strong financial results, including growing operating income from €12M to " +
-      "€16M (+33%) and a 90% boost in revenue.",
+      "proven track record of delivering strong financial results, including leading a 197-person manufacturer and " +
+      "building a medical-supply distributor from zero to €2M a year.",
     "Leveraging my deep understanding of business needs and emerging technologies, I bridge traditional leadership " +
       "with AI-powered solutions, creating strategic roadmaps, implementing no-code AI tools, and enabling data-driven " +
       "decision-making that accelerates sustainable growth.",
@@ -74,11 +81,12 @@ export const profile: Profile = {
       "future-ready leadership.",
   ],
 
-  // Director decision 2026-09-26: 500+ = professionals led across the whole career.
+  // Director decision 2026-09-26: 500+ = professionals led across the whole career (kept: a real value).
+  // Mandate v4.2 §6.5: "Operating Income" and "Revenue Boost" replaced.
   aboutMetrics: [
     { value: "25+", label: "Years Experience", barPercentage: 85, color: "primary" },
-    { value: "€16M", label: "Operating Income", barPercentage: 95, color: "accent" },
-    { value: "90%", label: "Revenue Boost", barPercentage: 90, color: "purple" },
+    { value: "35+", label: "Live web apps built", barPercentage: 95, color: "accent" },
+    { value: "€3M → €12M", label: "Microfinance portfolio", barPercentage: 90, color: "purple" },
     { value: "500+", label: "Professionals Led (career)", barPercentage: 70, color: "amber" },
   ],
 
@@ -134,11 +142,12 @@ export const profile: Profile = {
     {
       rarity: "epic",
       icon: "📈",
-      headline: "+33%",
-      title: "Operating Income €12M → €16M",
-      period: "Apr 2015 – Apr 2016",
-      source: "CEO (Assistant General Manager) / COO, Xylon Corporation Ltd. (Plena Group)",
-      detail: "Corporate strategy aligned with board directives, in one year",
+      // Mandate v4.2 §6.5 + K3/K5/Q6 (2026-12-13).
+      headline: "€15M",
+      title: "Wood-flooring manufacturer, 197 people, 7 departments",
+      period: "Apr 2015 – Feb 2018",
+      source: "CEO / COO — Assistant General Manager to the Group Owner, Xylon Corporation Ltd. (Plena Group)",
+      detail: "Annual revenue of €15M and a 20% reduction in production costs",
     },
     {
       rarity: "rare",
@@ -171,6 +180,105 @@ export const profile: Profile = {
       url: "https://vbj.ai-studio.wiki/",
     },
   ],
+
+  // Mandate v4.2 §6.2 (2026-12-13). Every PUBLIC link was opened on 2026-12-13 and
+  // checked for personal data of staff, students, parents or clients: none found.
+  // The timetable app is not linked (needs the Director's approval).
+  aiAtWork: {
+    heading: "I don't just advise on AI. I build with it.",
+    intro: "35+ live web apps, personally built with AI coding tools. No developer team, no software licences.",
+    groups: [
+      {
+        title: "Business & leadership tools",
+        apps: [
+          {
+            name: "AISBP Operational Intelligence System",
+            description: "50 business problems in 10 industries, simulation or your own data",
+            url: "https://aisbpwa.ai-studio.wiki/",
+            note: "login after purchase",
+          },
+          {
+            name: "The Leadership Matrix™",
+            description: "AI-generated crisis simulations with an AI coach",
+            url: "https://lm.ai-studio.wiki/",
+          },
+          {
+            name: "BGT – Business Governance Tool",
+            description: "Turns 5 plain questions into one structured prompt",
+            url: "https://bgt.ai-studio.wiki/",
+          },
+          {
+            name: "Vibe-Coding Journal",
+            description: "Daily intelligence digest, university, dictionary and prompt school",
+            url: "https://vbj.ai-studio.wiki/",
+          },
+          {
+            name: "Clinical Predict AI",
+            description: "Clinical decision-support demo",
+            url: "https://vitalguard-ai.vercel.app/",
+          },
+        ],
+      },
+      {
+        title: "Operations systems in daily use",
+        apps: [
+          { name: "HR & payroll moderation", description: "Internal" },
+          { name: "Financial dashboard", description: "Internal" },
+          { name: "ISO 9001:2015 quality management system with audit trail", description: "Internal" },
+          { name: "Deadline management (CHRONOS)", description: "Internal" },
+          { name: "Staff-cover (substitution) and timetabling systems", description: "Internal" },
+          { name: "Monthly reporting systems", description: "Internal · teachers to parents, specialists to director" },
+          { name: "Library / inventory with ISBN scan", description: "Internal" },
+          { name: "Competitions database", description: "Public", url: "https://idss123a.github.io/TAKMICENJA" },
+          { name: "Exam-preparation trainer", description: "Public", url: "https://idss-ege-eksterna.vercel.app" },
+          { name: "Parent Guide 2026/27", description: "Public", url: "https://parent-guide-murex.vercel.app" },
+        ],
+      },
+      {
+        title: "Community",
+        apps: [
+          {
+            name: "Diver handbook with calculators and quizzes (KVS Scuba)",
+            description: "Public",
+            url: "https://kvsscubasarajevo-sketch.github.io/dive-handbook",
+          },
+        ],
+      },
+    ],
+    footer: "Plus a portfolio of 60 AI solutions across 10+ industries (20 web apps, 40 prompt solutions)",
+  },
+
+  // Mandate v4.2 §6.3 (2026-12-13). No prices in this section.
+  howIHelp: {
+    heading: "For owners and managers in any industry",
+    text:
+      "I have led organisations in 10 industries, from manufacturing and logistics to finance, healthcare supply and " +
+      "education. I read your processes like an operator, not like a software vendor, then apply AI where it pays off.",
+    cards: [
+      {
+        title: "Operations & AI check",
+        text: "A short review of your core processes and a ranked list of where AI saves the most time and money, in plain language.",
+      },
+      {
+        title: "First tool, built with your team",
+        text: "One working app or AI workflow for your biggest bottleneck, built the way I built mine.",
+      },
+      {
+        title: "Ongoing advisory",
+        text: "A monthly sparring partner for the owner or CEO: priorities, tools, adoption, results.",
+      },
+    ],
+    // Industry strip: rendered from profile.industries (one list, M-7).
+    cta: "Book a 30-minute call",
+  },
+
+  // Mandate v4.2 §6.5 (2026-12-13): replaces "Open for Mandates".
+  workWithMe: {
+    heading: "Work with me",
+    text:
+      "I take on a small number of advisory clients, alongside my role as CEO of IDSS. " +
+      "Remote first, on-site visits by arrangement.",
+  },
 
   gallery: [
     {
@@ -292,29 +400,30 @@ export const profile: Profile = {
       ],
     },
     {
-      title: "CEO (Assistant General Manager) / COO",
+      title: "CEO / COO — Assistant General Manager to the Group Owner",
       organization: "Xylon Corporation Ltd. (Plena Group)",
       location: "Bosnia and Herzegovina / UK",
       period: "Apr 2015 – Feb 2018",
       icon: "building",
       era: "industry",
       achievements: [
-        "Directed corporate strategy aligned with board directives, growing operating income from €12M to €16M (+33%) in one year",
-        "Managed and coached a cross-functional team of over 190 employees across seven departments, improving productivity by 35%",
+        // K3 (2026-12-13): the old operating-income figure is withdrawn; Q6: 197 everywhere.
+        "Directed corporate strategy aligned with board directives",
+        "Managed and coached a cross-functional team of 197 employees across seven departments, improving productivity by 35%",
         "Engineered production strategies, leading to €15M annual revenue and a 20% reduction in production costs",
         "Achieved certification for ISO, FSC, and PEFC, raising operational compliance by 25%",
         "Reorganized procurement systems, saving €400,000 annually through strategic vendor negotiations",
         "Orchestrated ERP implementation, cutting lead times by 30% and improving inventory accuracy by 40%",
       ],
       metrics: [
-        { value: "€16M", label: "Operating income" },
-        { value: "▲33%", label: "Growth" },
+        { value: "€15M", label: "Revenue" },
         { value: "197", label: "Team" },
+        { value: "−20%", label: "Production cost" },
       ],
       technologies: ["ERP Systems", "ISO", "FSC", "PEFC", "LEAN"],
     },
     {
-      title: "CEO (Assistant General Manager / Business Development Director) / COO",
+      title: "CEO / COO — Assistant General Manager to the Owner & Business Development Director",
       organization: "D.I.K. International Limited",
       location: "Nigeria — Abuja HQ, Warri, Port Harcourt, Calabar",
       period: "Jan 2013 – Apr 2015",
@@ -369,8 +478,8 @@ export const profile: Profile = {
         "Secured exclusive dealership agreements with Becton Dickinson and Improve, increasing revenue by €400,000 annually",
       ],
       metrics: [
-        { value: "€2M", label: "Operating income" },
-        { value: "▲25%", label: "Growth" },
+        { value: "€2M", label: "Revenue" },
+        { value: "From zero", label: "Growth" },
         { value: "8", label: "Team" },
       ],
     },

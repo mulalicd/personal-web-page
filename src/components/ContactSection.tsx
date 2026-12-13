@@ -139,10 +139,8 @@ export function ContactSection() {
               })}
 
               <div className="bg-accent/10 border border-accent/20 p-6 rounded-xl mt-6">
-                <h3 className="font-semibold text-foreground mb-2">Open for Mandates</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {profile.availability}. Let's discuss how I can contribute to your organization's growth.
-                </p>
+                <h3 className="font-semibold text-foreground mb-2">{profile.workWithMe.heading}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{profile.workWithMe.text}</p>
                 <ConsultationDialog
                   source="contact_section"
                   trigger={

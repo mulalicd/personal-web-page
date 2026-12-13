@@ -89,7 +89,8 @@ export function Navigation() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          {/* 11 chapters since 2026-12-13: the full menu needs ≥ 1280 px; below that the menu button. */}
+          <div className="hidden xl:flex items-center gap-4 2xl:gap-8">
             {navItems.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -97,7 +98,7 @@ export function Navigation() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors duration-200 ${
+                  className={`whitespace-nowrap text-sm font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400"
                       : "text-muted-foreground hover:text-primary"
@@ -110,7 +111,7 @@ export function Navigation() {
           </div>
 
           {/* CTA + Theme Toggle */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             <EffectsToggle size="sm" />
             <button
               onClick={toggle}
@@ -128,7 +129,7 @@ export function Navigation() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
-            className="lg:hidden p-2 text-foreground"
+            className="xl:hidden p-2 text-foreground"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -140,7 +141,7 @@ export function Navigation() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-card border-t border-border"
+            className="xl:hidden bg-card border-t border-border"
           >
             <div className="py-4 space-y-2">
               {navItems.map((item) => {

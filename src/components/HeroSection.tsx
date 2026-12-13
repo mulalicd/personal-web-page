@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { lazy, Suspense, useRef } from "react";
 import { useAfterLoadIdle } from "@/hooks/useAfterLoadIdle";
-import { ArrowRight, Download, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Calendar, Download, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CVRequestDialog } from "@/components/CVRequestDialog";
+import { ConsultationDialog } from "@/components/ConsultationDialog";
 import { MetricBarGroup } from "@/components/MetricBar3D";
 import { track } from "@/lib/analytics";
 import { profile } from "@/content/profile";
@@ -21,7 +22,7 @@ export function HeroSection() {
       className="min-h-screen-safe flex items-center bg-hero pt-20 lg:pt-0 overflow-x-clip"
     >
       <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-20">
-        {/* Open for Mandates Banner */}
+        {/* Advisory banner (mandate v4.2 §6.1) */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,20 +94,22 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="flex flex-col sm:flex-row gap-4 mb-8"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-4 mb-8"
             >
-              <Button size="lg" asChild className="gap-2">
-                <a
-                  href="#experience"
-                  onClick={() =>
-                    track("cta_view_experience_click", {
-                      source: "hero",
-                      result: "success",
-                    })
-                  }
-                >
-                  View Experience
-                  <ArrowRight className="w-4 h-4" />
+              {/* Q4 (2026-12-13): the existing booking flow — request logged for the admin, then Zoho. */}
+              <ConsultationDialog
+                source="hero"
+                trigger={
+                  <Button size="lg" className="gap-2">
+                    <Calendar className="w-4 h-4" aria-hidden="true" />
+                    {profile.howIHelp.cta}
+                  </Button>
+                }
+              />
+              <Button variant="outline" size="lg" asChild className="gap-2">
+                <a href="#ai-at-work">
+                  See AI at work
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </Button>
               <CVRequestDialog>

@@ -9,10 +9,12 @@
 import { z } from "zod";
 
 /** Allowed "area of interest" values of the contact form. */
+// Mandate v4.2 §6.5 (2026-12-13). Shared with the send-contact-email Edge
+// Function: redeploy it together with the site, or the new options are rejected.
 export const CONTACT_INTEREST_OPTIONS = [
-  "Executive Advisory",
+  "Operations & AI advisory",
   "AI Strategy Consulting",
-  "Speaking Engagement",
+  "Speaking & workshops",
   "Other",
 ] as const;
 

@@ -80,6 +80,48 @@ export interface Venture {
   url: string;
 }
 
+/** One app in the "AI at work" section (mandate v4.2 §6.2). */
+export interface AiApp {
+  name: string;
+  description: string;
+  /** Public link; omitted for internal systems, which are listed without a link. */
+  url?: string;
+  /** Extra note shown next to the link, e.g. "login after purchase". */
+  note?: string;
+}
+
+export interface AiAppGroup {
+  title: string;
+  apps: AiApp[];
+}
+
+/** "AI at work" section (mandate v4.2 §6.2). */
+export interface AiAtWork {
+  heading: string;
+  intro: string;
+  groups: AiAppGroup[];
+  footer: string;
+}
+
+export interface OfferCard {
+  title: string;
+  text: string;
+}
+
+/** "How I can help" section (mandate v4.2 §6.3). */
+export interface HowIHelp {
+  heading: string;
+  text: string;
+  cards: OfferCard[];
+  cta: string;
+}
+
+/** Contact block "Work with me" (mandate v4.2 §6.5). */
+export interface WorkWithMe {
+  heading: string;
+  text: string;
+}
+
 export interface GalleryEntry {
   /** Key of the image asset, resolved to a URL by the UI layer. */
   imageKey: "awardCeremony" | "awardSpeech";
@@ -158,6 +200,9 @@ export interface Profile {
   education: EducationEntry[];
   trophies: Trophy[];
   ventures: Venture[];
+  aiAtWork: AiAtWork;
+  howIHelp: HowIHelp;
+  workWithMe: WorkWithMe;
   gallery: GalleryEntry[];
   certifications: CredentialEntry[];
   standards: CredentialEntry[];

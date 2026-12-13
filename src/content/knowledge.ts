@@ -67,6 +67,18 @@ ${bulletList(source.trophies.map((t) => `${t.title} (${t.period}) — ${t.source
 ## PRODUCTS HE CREATED
 ${bulletList(source.ventures.map((v) => `${v.name} (${v.role}) — ${v.tagline}. ${v.description} ${v.url}`))}
 
+## AI AT WORK — ${source.aiAtWork.heading}
+${source.aiAtWork.intro}
+${source.aiAtWork.groups
+  .map((g) => `${g.title}:\n${bulletList(g.apps.map((a) => `${a.name} — ${a.description}${a.url ? ` (${a.url})` : ""}`))}`)
+  .join("\n")}
+${source.aiAtWork.footer}
+
+## HOW HE CAN HELP — ${source.howIHelp.heading}
+${source.howIHelp.text}
+${bulletList(source.howIHelp.cards.map((c) => `${c.title}: ${c.text}`))}
+${source.workWithMe.heading}: ${source.workWithMe.text}
+
 ## CAREER (most recent first)
 ${experience}
 

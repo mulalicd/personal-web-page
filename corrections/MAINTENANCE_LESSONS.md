@@ -131,3 +131,23 @@
 - Commander v1.10.1 executed ("odobri oba"): drift check proven by a negative
   test (broken copy → 2 errors, exit 1) and green on GitHub CI; project
   pinned to v1.10.1.
+
+### 2026-12-13 — Operator positioning v4, Stage 1
+- Stage 0 surfaced 6 conflicts between the owner's mandate and the project
+  constitution (frozen portfolio, recorded "Available now"/€16M decisions,
+  untraceable new numbers, rolled-back prerender) plus 6 gaps inside the
+  mandate (25+ vs 29+, a PDF rule pointing to nothing, chip list, booking
+  flow, chapters, 190 vs 197). All were resolved by the Director in one
+  message and recorded in P-3 before any code change. → Mandates from the
+  owner still go through the constitution; ask once, record, then build.
+- The mandate's acceptance grep (§8) cannot see text inside images: the OG
+  image still said "Available now" and "€16M". → Acceptance checks must list
+  raster assets that carry text.
+- Verification found three defects the build could not: the "€3M → €12M"
+  counter wrapped and showed only "€12M" (fixed-height row), 11 menu items
+  wrapped at 1280 px, and longer trophy back faces became scrollable
+  (axe scrollable-region-focusable). → Screenshot every changed component at
+  1024/1280/1440/390 px and run axe in both themes before reporting.
+- Public links were checked by reading the rendered pages AND the embedded
+  data (competition database: only organisers' contacts; parent guide: only
+  institutional emails/phones across all 25 sections).

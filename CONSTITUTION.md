@@ -9,7 +9,10 @@
 The professional personal website of Davor Mulalić (https://mulalic.ai-studio.wiki).
 It presents his career, knowledge, recommendations, projects, the books he wrote,
 the business systems and web apps he built, and his prompts — to position him as a
-world-class C-level AI leader for CEO / COO / Chief AI mandates.
+C-level leader offering practical AI advisory to owners and managers across
+industries, alongside his role as CEO of IDSS/IMH, and open to an exceptional
+C-level mandate (Director decision K4, 2026-12-13; replaces "CEO / COO / Chief AI
+mandates").
 
 Quality bar set by the Director: **everything top quality, exact, and consistent
 with his LinkedIn profile** (https://www.linkedin.com/in/davormulalic).
@@ -31,6 +34,8 @@ anything not approved — ask first (Director instruction, 2026-09-26).
    the page sections must read from the same data module, not duplicate it.
 4. **Portfolio section content (20 web apps + 40 AI prompts) is frozen** —
    Director decision 2026-09-26. Only technical/accessibility fixes allowed.
+   Exception (K1, 2026-12-13): the section title and intro text were changed;
+   the cards stay frozen.
 5. Randomly generated or decorative "statistics" (e.g. "X active worldwide")
    are forbidden — every number shown must be real.
 
@@ -59,6 +64,20 @@ anything not approved — ask first (Director instruction, 2026-09-26).
 | 2026-09-26 | Chatbot model | `gemini-flash-latest` (PDL-005) |
 | 2026-09-26 | Gamification (Sprint 03) | Trophy rarity and chapter names as proposed; tone **expressive** (visible progress bar, "Chapter unlocked" banners, completion celebration) |
 | 2026-09-26 | Founder badge | Vibe-Coding Journal (https://vbj.ai-studio.wiki/) — text taken from the service's own site and README |
+| 2026-12-13 | Positioning mandate | `web_mandate_claude_code.md` v4.2 (owner's file, not in the repo) governs the operator repositioning; rows below are its recorded decisions |
+| 2026-12-13 | K1 Portfolio | New title "AI Solutions & Innovations" (badge without "World-Class") and new intro; cards stay frozen |
+| 2026-12-13 | K2 Availability | "Available now" removed everywhere; Davor stays CEO of IDSS/IMH. Supersedes the 2026-09-26 "Available now" row |
+| 2026-12-13 | K3 Xylon figures | Revenue €15M · Team 197 · −20% production costs. "€12M → €16M (+33%)" is withdrawn (supersedes the 2026-09-26 €16M row) |
+| 2026-12-13 | K4 Purpose | Practical AI advisory across industries, alongside the CEO role; open to an exceptional C-level mandate (P-1 updated) |
+| 2026-12-13 | K5 New facts | Source: Director's CV and LinkedIn, 2026-12-13 — 35+ live web apps built personally with AI coding tools; 25+ years in general management; 10 industries = manufacturing, construction materials, logistics, sales, finance & banking, microfinance, medical & pharma, holding, NGO, education; Xylon = wood-flooring manufacturer |
+| 2026-12-13 | K6 Prerender | Keep the Sprint 04 decision; mandate Stage 2 (prerender / crawlability) is postponed |
+| 2026-12-13 | Q1 Years | "25+" everywhere, including the counters (not 29+) |
+| 2026-12-13 | Q2 Hero chips | Replaced by the 10 industries of K5 |
+| 2026-12-13 | Q3 Free chapter | AISBP free-sample chapter skipped for now; no link |
+| 2026-12-13 | Q4 Booking | Keep the current booking flow (consultation request logged for the admin, then Zoho) for every "Book a 30-minute call" button |
+| 2026-12-13 | Q5 New sections | "AI at work" and "How I can help" are chapters in the menu and the gamification |
+| 2026-12-13 | Q6 Xylon team | 197 everywhere (the "over 190 employees" wording is aligned) |
+| 2026-12-13 | Preview | Run locally and send screenshots; no merge, no push to main, no deploy without explicit approval; Supabase redeploys are run by the Director from listed commands |
 
 ---
 

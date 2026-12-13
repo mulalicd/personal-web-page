@@ -84,6 +84,9 @@ export function MetricBar3D({ metric, delay = 0 }: MetricBar3DProps) {
   const c = colorMap[color];
   const { prefix, value, suffix } = parseMetric(metric.value);
   const animatedValue = useAnimatedCounter(value, isInView, 1800, delay + 0.3);
+  // A range such as "€3M → €12M" is wider than the column: one line, smaller type
+  // (it wrapped and the fixed-height row showed only "€12M").
+  const sizeClass = metric.value.length > 7 ? "text-sm md:text-base" : "text-lg md:text-xl";
 
   return (
     <div ref={ref} className="flex flex-col items-center w-20 md:w-24">
@@ -92,7 +95,7 @@ export function MetricBar3D({ metric, delay = 0 }: MetricBar3DProps) {
         initial={{ opacity: 0, y: 10 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: delay + 0.3, duration: 0.4 }}
-        className={`text-lg md:text-xl font-bold ${c.text} h-8 flex items-end justify-center`}
+        className={`${sizeClass} font-bold ${c.text} h-8 flex items-end justify-center whitespace-nowrap`}
       >
         {prefix}{animatedValue}{suffix}
       </motion.div>
