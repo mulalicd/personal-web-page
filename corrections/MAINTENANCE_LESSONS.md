@@ -233,3 +233,4 @@
 - Unused-code cleanup (approved): Sonner toaster + ui/sonner.tsx, packages
   sonner and next-themes, design/og-image.svg, dead re-export in
   supabase/client.ts.
+- 2026-12-13 release: 801e5d5 live, Vercel success; live checks: 0 'Available now'/'€16M' in HTML and bundle, 4 views screenshotted, 0 console errors on production (desktop/mobile, light/dark). chat-assistant redeploy left to the Director.
