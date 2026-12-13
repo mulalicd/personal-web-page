@@ -182,8 +182,10 @@ export const profile: Profile = {
   ],
 
   // Poster cards (Director, 2026-12-13): screenshots = the app's own public start page in
-  // black-and-white, checked for personal data (Parent Guide: the guide's opened text view,
-  // because the start page shows a child's photo). Internal systems: no photo, lock icon.
+  // black-and-white, checked for personal data (Parent Guide: start page with a pupil photo,
+  // child photo approved for public use by the Director). Internal systems: Unsplash photo
+  // (Unsplash License, source in poster.photo), lock badge. Subtitles: the problem each
+  // app solves, from the app's own start page or the Director's texts (2026-12-13).
   // Mandate v4.2 §6.2 (2026-12-13). Every PUBLIC link was opened on 2026-12-13 and
   // checked for personal data of staff, students, parents or clients: none found.
   // The timetable app is not linked (needs the Director's approval).
@@ -240,29 +242,57 @@ export const profile: Profile = {
       {
         title: "Operations systems in daily use",
         apps: [
-          { name: "HR & payroll moderation", description: "Internal" },
-          { name: "Financial dashboard", description: "Internal" },
-          { name: "ISO 9001:2015 quality management system with audit trail", description: "Internal" },
-          { name: "Deadline management (CHRONOS)", description: "Internal" },
-          { name: "Staff-cover (substitution) and timetabling systems", description: "Internal" },
-          { name: "Monthly reporting systems", description: "Internal · teachers to parents, specialists to director" },
-          { name: "Library / inventory with ISBN scan", description: "Internal" },
+          {
+            name: "HR & payroll moderation",
+            description: "Payroll and HR changes need a check before they are final.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1642043175009-5997b3a078d8?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-pile-of-papers-741iShluYhk", license: "Unsplash License" } },
+          },
+          {
+            name: "Financial dashboard",
+            description: "Management needs one up-to-date view of the finances.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/turned-on-black-and-grey-laptop-computer-mcSDtbWXUZU", license: "Unsplash License" } },
+          },
+          {
+            name: "ISO 9001:2015 quality management system with audit trail",
+            description: "Quality records must stay traceable for ISO 9001:2015 audits.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1754039985008-a15410211b67?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/someone-is-checking-items-off-a-checklist-weJ7qyjHYwk", license: "Unsplash License" } },
+          },
+          {
+            name: "Deadline management (CHRONOS)",
+            description: "Obligations and deadlines get missed when they are tracked in many places.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1633526543814-9718c8922b7a?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/a-calendar-with-red-push-buttons-pinned-to-it-bwOAixLG0uc", license: "Unsplash License" } },
+          },
+          {
+            name: "Staff-cover (substitution) and timetabling systems",
+            description: "When a teacher is absent, cover and timetables must be rearranged quickly.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/white-ceramic-mug-with-coffee-on-top-of-a-planner-aQfhbxailCs", license: "Unsplash License" } },
+          },
+          {
+            name: "Monthly reporting systems",
+            description: "Monthly reports from teachers to parents and from specialists to the director take too long to compile.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/stack-of-papers-flat-lay-photography-tQQ4BwN_UFs", license: "Unsplash License" } },
+          },
+          {
+            name: "Library / inventory with ISBN scan",
+            description: "Books and inventory are hard to track without scanning their ISBN.",
+            poster: { photo: { src: "https://images.unsplash.com/photo-1582087152266-3fbaf83bc952?auto=format&fit=crop&q=80&w=800", source: "https://unsplash.com/photos/brown-wooden-book-shelf-with-books-ux1iYpfnTqo", license: "Unsplash License" } },
+          },
           // Built with: verified 2026-12-13 on each live app (Server header; framework markers where present).
           {
             name: "Competitions database",
-            description: "Public",
+            description: "Teachers need one overview of who can enter which competition, the conditions and the deadlines.",
             url: "https://idss123a.github.io/TAKMICENJA",
             poster: { image: "/ai-at-work/competitions.webp", builtWith: ["GitHub Pages"] },
           },
           {
             name: "Exam-preparation trainer",
-            description: "Public",
+            description: "Students need exam practice based only on the official exam catalogues.",
             url: "https://idss-ege-eksterna.vercel.app",
             poster: { image: "/ai-at-work/exam-trainer.webp", builtWith: ["Next.js", "React", "Vercel"] },
           },
           {
             name: "Parent Guide 2026/27",
-            description: "Public",
+            description: "Parents need the school's rules, contacts, calendar and procedures in one searchable guide.",
             url: "https://parent-guide-murex.vercel.app",
             poster: { image: "/ai-at-work/parent-guide.webp", builtWith: ["React", "Vercel"] },
           },

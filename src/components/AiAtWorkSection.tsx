@@ -58,7 +58,7 @@ export function AiAtWorkSection() {
 /**
  * Every "AI at work" app as a poster card (Director, 2026-12-13): public apps
  * show a black-and-white screenshot of their own start page and verified
- * "Built with" tools; internal systems show no photo and a lock; the portrait
+ * "Built with" tools; internal systems show a free stock photo and a lock; the portrait
  * appears only on the AISBP card.
  */
 function AppCard({ app }: { app: AiApp }) {
@@ -73,7 +73,9 @@ function AppCard({ app }: { app: AiApp }) {
     ? { src: "/davor-portrait.webp", alt: "Davor Mulalić, black-and-white portrait", focus: "top" as const, side: true }
     : poster.image
       ? { src: poster.image, alt: `${app.name} — start page`, focus: "top" as const, screenshot: true }
-      : undefined;
+      : poster.photo
+        ? { src: poster.photo.src, alt: `${app.name} — illustrative photo` }
+        : undefined;
 
   return (
     <PosterCard

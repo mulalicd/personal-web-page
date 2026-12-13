@@ -96,6 +96,8 @@ export interface AiApp {
     portrait?: boolean;
     /** Black-and-white screenshot of the app's own public start page. */
     image?: string;
+    /** Free stock photo (internal systems): image URL, its page and licence. */
+    photo?: { src: string; source: string; license: "Unsplash License" };
     /** Only tools verified on the live app; omit if none. */
     builtWith?: string[];
   };

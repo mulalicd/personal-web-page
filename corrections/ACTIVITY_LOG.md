@@ -146,3 +146,5 @@
 - [2026-12-13 22:16] Write: ..\AppData\Local\Temp\claude\2b31df294e280e2d\9f7d7998-5b1f-43cb-af24-df9647d42d3a\scratchpad\poster_data.py
 - [2026-12-13 22:16] Write: src\components\PosterCard.tsx
 - [2026-12-13 22:16] Edit: src\lib\poster.ts
+- [2026-12-13 22:34] Write: ..\AppData\Local\Temp\claude\s\465670612449\scratchpad\idss_data.py
+- [2026-12-13 22:41] Write: sprints\POSTER_CARDS.md

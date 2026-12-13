@@ -211,3 +211,16 @@
   longest line (headlineFontSize), capped at 11cqw.
 - "Built with" verified per live app from bundle markers and Server header;
   GitHub Pages apps show only "GitHub Pages" (no framework marker visible).
+
+### 2026-12-13 — IDSS card refinements + unused-code audit
+- Director approved the pupil photo on the Parent Guide start page (consent
+  confirmed); the earlier caution was right to ask, not to decide.
+- Stock photos: each Unsplash page was opened to confirm "Free to use under
+  the Unsplash License"; Unsplash+ results were excluded; source pages are
+  stored in profile.ts (poster.photo.source) and in sprints/POSTER_CARDS.md.
+- The in-app browser pane is hidden, so lazy images never load there and
+  report as "broken"; the second method (headless screenshots + direct HTTP
+  fetch of every image URL) showed all 15 images load (200).
+- knip found no unused files or dependencies, but a manual trace found a
+  mounted-but-never-called Sonner toaster (plus its two dependencies) — a
+  tool's "used" can mean "imported", not "doing anything".
