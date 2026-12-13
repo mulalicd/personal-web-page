@@ -84,12 +84,15 @@ export function MetricBar3D({ metric, delay = 0 }: MetricBar3DProps) {
   const c = colorMap[color];
   const { prefix, value, suffix } = parseMetric(metric.value);
   const animatedValue = useAnimatedCounter(value, isInView, 1800, delay + 0.3);
-  // A range such as "€3M → €12M" is wider than the column: one line, smaller type
-  // (it wrapped and the fixed-height row showed only "€12M").
-  const sizeClass = metric.value.length > 7 ? "text-sm md:text-base" : "text-lg md:text-xl";
+  // A range such as "€3M → €12M" is wider than the column. It keeps large type
+  // (≥ 20 px bold counts as large text, so the 3:1 contrast rule applies — at
+  // 16 px the purple failed axe at 4.01:1) and gets a wider column instead.
+  const long = metric.value.length > 7;
+  const sizeClass = long ? "text-xl" : "text-lg md:text-xl";
+  const columnClass = long ? "w-28 md:w-32" : "w-20 md:w-24";
 
   return (
-    <div ref={ref} className="flex flex-col items-center w-20 md:w-24">
+    <div ref={ref} className={`flex flex-col items-center ${columnClass}`}>
       {/* Metric value — fixed height area */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}

@@ -27,3 +27,4 @@
 - 2026-11-20 [SETUP] Commander v1.8.1 (project was v1.6): critical rules inlined in CLAUDE.md; E-24 — /assets/* no longer rewritten to index.html, one automatic reload after a release
 - 2026-11-20 [FIX] Self-healing Gemini chatbot deployed; fallback covered by a Deno test
 - 2026-11-20 [PERF] Chatbot answers in about 1–4 s (was 16–58 s): minimal thinking, flash-lite first; CV link re-sent to already-approved requesters
+- 2026-12-13 [FEATURE] Poster cards for all AI at work and Portfolio cards (B&W images, verified Built with / Stack, keyboard-accessible buttons); IDSS photos and subtitles; unused Sonner toaster, sonner/next-themes packages and old OG source removed

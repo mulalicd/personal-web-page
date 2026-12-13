@@ -224,3 +224,12 @@
 - knip found no unused files or dependencies, but a manual trace found a
   mounted-but-never-called Sonner toaster (plus its two dependencies) — a
   tool's "used" can mean "imported", not "doing anything".
+- 2026-12-13 pre-publish axe over ALL sections (About, Experience,
+  References included) caught a regression of my own: shrinking the
+  "€3M → €12M" counter to 16 px made it normal-size text, so the purple
+  needed 4.5:1 (had 4.01:1). Fixed by keeping 20 px bold (large text) and a
+  wider column. → Earlier axe runs scrolled only the changed sections; run
+  axe over every section before a release.
+- Unused-code cleanup (approved): Sonner toaster + ui/sonner.tsx, packages
+  sonner and next-themes, design/og-image.svg, dead re-export in
+  supabase/client.ts.

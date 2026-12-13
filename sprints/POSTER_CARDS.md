@@ -54,7 +54,7 @@ the mandate v4.2 list). No numbers added.
 ## Unused code — deleted
 - `src/components/FloatingCard.tsx` (Director approved): no importer left after Stage B (grep: 0 usages).
 
-## Unused code — candidates, NOT deleted (await Director approval)
+## Unused code — candidates (Director 2026-12-13: delete 1–5 — DONE; keep 6–8)
 Found with `knip@5` (entries: src/main.tsx, api/*.ts, supabase/functions/*/index.ts and tests) plus
 grep for every asset. knip found **no unused files and no unused dependencies**.
 

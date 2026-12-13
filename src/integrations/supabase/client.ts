@@ -8,12 +8,10 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 
-import { functionsBaseUrl, isBackendConfigured } from "./config";
+import { isBackendConfigured } from "./config";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
-
-export { functionsBaseUrl, isBackendConfigured };
 
 if (!isBackendConfigured) {
   console.error("[supabase] VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY missing — backend features disabled.");
