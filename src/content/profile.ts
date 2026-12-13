@@ -206,6 +206,8 @@ export const profile: Profile = {
             name: "BGT – Business Governance Tool",
             description: "Turns 5 plain questions into one structured prompt",
             url: "https://bgt.ai-studio.wiki/",
+            // Pilot redesign (Director, 2026-12-13): poster-style spotlight card.
+            spotlight: { headline: ["Governance", "in 5 questions"] },
           },
           {
             name: "Vibe-Coding Journal",

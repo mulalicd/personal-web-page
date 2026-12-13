@@ -165,3 +165,17 @@
 - Correction (Director, "gdje je prva komanda???"): "it is on your clipboard"
   is not an instruction for a non-coder — always print the exact command text
   next to any clipboard hint (C-12).
+
+### 2026-12-13 — BGT spotlight card pilot (local branch bgt-card-pilot)
+- A square card inside an equal-height grid stretched its row neighbours to
+  its height (empty white cards). Fix: the spotlight spans two rows so the
+  neighbours form a 2×2 block; a group with a spotlight stays at 3 columns
+  (4 columns left holes at 1920 px).
+- A fixed rem headline wrapped to three lines on narrower 4-column cards;
+  sizing it in container units (cqw, container-type inline-size) keeps both
+  lines on one line at every card width.
+- The reference image arrived after the first build — the request said
+  "attached" but nothing was attached. → When a referenced attachment is
+  missing, say so up front and work from the text, then re-align.
+- Condensed headline needed a display face: Oswald 600 added to the existing
+  non-blocking Google Fonts link (only used by the spotlight card).

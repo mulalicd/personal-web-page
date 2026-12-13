@@ -88,6 +88,8 @@ export interface AiApp {
   url?: string;
   /** Extra note shown next to the link, e.g. "login after purchase". */
   note?: string;
+  /** Poster-style card (pilot 2026-12-13): two headline lines, shown uppercase. */
+  spotlight?: { headline: [string, string] };
 }
 
 export interface AiAppGroup {
