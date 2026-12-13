@@ -157,3 +157,11 @@
   bundle, no console errors. Chapter titles "The Builder"/"The Offer" went
   live as proposed (approval covered the screenshots that showed them).
   Supabase function redeploys are left to the Director by his instruction.
+- Director deployed send-contact-email and chat-assistant (projects list
+  showed qixpdeqjrkvfurqhzvtc first — the wrong-account check worked). Live
+  test without sending email: new options pass the enum (error is only
+  "Message is required"), the old "Executive Advisory" is rejected; chatbot
+  answers EN/BS from the new "How I can help" / "AI at work" data.
+- Correction (Director, "gdje je prva komanda???"): "it is on your clipboard"
+  is not an instruction for a non-coder — always print the exact command text
+  next to any clipboard hint (C-12).

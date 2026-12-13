@@ -1,5 +1,5 @@
 # Operator positioning v4 — Stage 1 (mandate v4.2, 13 Dec 2026)
-Status: **Stage 1 LIVE 2026-12-13** (Director: "odobravam"; commit 71fd907 fast-forwarded to main; Vercel success; production verified). Pending: Director runs the two Supabase function deploys below.
+Status: **Stage 1 LIVE 2026-12-13** (Director: "odobravam"; commit 71fd907 fast-forwarded to main; Vercel success; production verified). Supabase functions send-contact-email + chat-assistant deployed by the Director the same day and verified live.
 Stage 2 (prerender) postponed (K6).
 Director decisions K1–K6, Q1–Q6: `CONSTITUTION.md` P-3 (2026-12-13).
 
