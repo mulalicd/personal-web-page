@@ -138,3 +138,7 @@
 - [2026-12-13 21:26] Edit: src\types\index.ts
 - [2026-12-13 21:26] Edit: src\components\AiAtWorkSection.tsx
 - [2026-12-13 21:26] Edit: src\components\AiAtWorkSection.tsx
+- [2026-12-13 21:43] Write: ..\AppData\Local\Temp\claude\2b31df294e280e2d\9f7d7998-5b1f-43cb-af24-df9647d42d3a\scratchpad\move_portfolio.py
+- [2026-12-13 21:44] Write: src\lib\poster.ts
+- [2026-12-13 21:44] Write: src\components\PosterCard.tsx
+- [2026-12-13 21:49] Edit: CONSTITUTION.md

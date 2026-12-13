@@ -88,8 +88,14 @@ export interface AiApp {
   url?: string;
   /** Extra note shown next to the link, e.g. "login after purchase". */
   note?: string;
-  /** Poster-style card (pilot 2026-12-13): two headline lines, shown uppercase. */
-  spotlight?: { headline: [string, string] };
+  /** Poster-style card (Director, 2026-12-13): two headline lines, shown uppercase. */
+  spotlight?: {
+    headline: [string, string];
+    /** Only the AISBP card uses the portrait (Director, 2026-12-13). */
+    portrait?: boolean;
+    /** Only tools verified in the repo, the live app or its data; omit if none. */
+    builtWith?: string[];
+  };
 }
 
 export interface AiAppGroup {
@@ -122,6 +128,28 @@ export interface HowIHelp {
 export interface WorkWithMe {
   heading: string;
   text: string;
+}
+
+/** Portfolio web app concept (texts frozen, P-2.4). */
+export interface PortfolioApp {
+  id: number;
+  name: string;
+  industry: string;
+  purpose: string;
+  problem: string;
+  solution: string;
+  value: string;
+  techStack: string[];
+}
+
+/** Portfolio prompt solution (texts frozen, P-2.4). */
+export interface PortfolioPrompt {
+  id: number;
+  industry: string;
+  title: string;
+  description: string;
+  value: string;
+  techStack: string[];
 }
 
 export interface GalleryEntry {
@@ -222,5 +250,8 @@ export interface Profile {
     book: BookEntry;
   };
   portfolioSummary: string;
+  portfolio: { apps: PortfolioApp[]; prompts: PortfolioPrompt[] };
+  /** Portfolio card ids shown as poster cards (Stage A: one sample). */
+  portfolioPosterIds: number[];
   testimonials: Testimonial[];
 }

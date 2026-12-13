@@ -179,3 +179,17 @@
   missing, say so up front and work from the text, then re-align.
 - Condensed headline needed a display face: Oswald 600 added to the existing
   non-blocking Google Fonts link (only used by the spotlight card).
+
+### 2026-12-13 — Poster cards, Stage A
+- Portfolio data (20 apps + 40 prompts) moved from PortfolioSection.tsx into
+  profile.ts; proven identical by evaluating both versions and comparing
+  JSON (identical: true) — a move of frozen texts needs a byte-level check,
+  not eyeballing.
+- "Built with" was verified per app from the live site (bundle markers:
+  _next/static, react-dom, supabase createClient; header Server: Vercel).
+  Nothing about AI providers could be seen in the bundles, so none is listed.
+- A full-bleed photo under the side-portrait overlay (solid navy from the
+  left) became invisible; full-bleed images now get a light navy tint and
+  only the bottom gradient.
+- The existing portfolio cards are clickable <div>s (not keyboard
+  reachable); the poster card is a real <button>. Stage B fixes this for all.

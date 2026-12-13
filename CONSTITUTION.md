@@ -36,6 +36,8 @@ anything not approved — ask first (Director instruction, 2026-09-26).
    Director decision 2026-09-26. Only technical/accessibility fixes allowed.
    Exception (K1, 2026-12-13): the section title and intro text were changed;
    the cards stay frozen.
+   Exception (2026-12-13, poster cards): card VISUALS are unfrozen (poster
+   style); card TEXTS stay exactly as they are.
 5. Randomly generated or decorative "statistics" (e.g. "X active worldwide")
    are forbidden — every number shown must be real.
 
@@ -78,6 +80,10 @@ anything not approved — ask first (Director instruction, 2026-09-26).
 | 2026-12-13 | Q5 New sections | "AI at work" and "How I can help" are chapters in the menu and the gamification |
 | 2026-12-13 | Q6 Xylon team | 197 everywhere (the "over 190 employees" wording is aligned) |
 | 2026-12-13 | Preview | Run locally and send screenshots; no merge, no push to main, no deploy without explicit approval; Supabase redeploys are run by the Director from listed commands |
+| 2026-12-13 | Poster cards | BGT pilot approved with refinements. Portfolio freeze lifted for card visuals only; card texts unchanged. Template: square, black-and-white image, navy-to-black gradient, two-line condensed headline (white / red), subtitle = problem it solves, optional "Built with", DM logo, cube pattern |
+| 2026-12-13 | Poster images | Portrait ONLY on the AISBP card (headline "50 PROBLEMS" / "10 INDUSTRIES"); every other card uses its own existing image in black-and-white, never the portrait |
+| 2026-12-13 | "Built with" | Only tools verifiable in the repo, the live app or its data; if not verifiable, the line is omitted. Never guessed |
+| 2026-12-13 | Poster rollout | Stage A (template + AISBP, BGT, one portfolio card) first; Stage B (all cards) only after approval |
 
 ---
 
