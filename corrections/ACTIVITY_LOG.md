@@ -148,3 +148,6 @@
 - [2026-12-13 22:16] Edit: src\lib\poster.ts
 - [2026-12-13 22:34] Write: ..\AppData\Local\Temp\claude\s\465670612449\scratchpad\idss_data.py
 - [2026-12-13 22:41] Write: sprints\POSTER_CARDS.md
+- [2026-12-14 00:13] Write: src\components\work-with-me\photonFlowScene.ts
+- [2026-12-14 00:14] Write: src\pages\WorkWithMe.tsx
+- [2026-12-14 00:24] Write: sprints\WORK_WITH_ME.md

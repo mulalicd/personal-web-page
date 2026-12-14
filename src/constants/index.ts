@@ -26,6 +26,9 @@ export const CHAT_SUGGESTIONS = [
   "What industries has he worked in?",
 ] as const;
 
+/** Dedicated "How I can help" page (pilot 2026-12-14); the home section is its teaser. */
+export const WORK_WITH_ME_PATH = "/work-with-me";
+
 /** Scroll offset (px) after which the navigation bar becomes solid. */
 export const NAV_SOLID_SCROLL_OFFSET = 20;
 

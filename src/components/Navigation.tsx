@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { ConsultationDialog } from "@/components/ConsultationDialog";
 import { DMLogo } from "@/components/DMLogo";
 import { useTheme } from "@/hooks/useTheme";
+import { Link, useLocation } from "react-router-dom";
+import { ChapterLink } from "@/components/ChapterLink";
 import { NAV_SOLID_SCROLL_OFFSET } from "@/constants";
 import { CHAPTERS } from "@/content/campaign";
 import { useCampaign } from "@/hooks/useCampaign";
 
-const navItems = CHAPTERS.map((chapter) => ({ label: chapter.navLabel, href: `#${chapter.sectionId}` }));
 
 /** "Reduce effects" switch for the Career Campaign motion (Sprint 03). */
 function EffectsToggle({ size }: { size: "sm" | "md" }) {
@@ -32,7 +33,10 @@ function EffectsToggle({ size }: { size: "sm" | "md" }) {
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("home");
+  const { pathname } = useLocation();
+  // On a chapter's own page (e.g. /work-with-me) that chapter stays highlighted.
+  const pageChapter = CHAPTERS.find((chapter) => chapter.page === pathname);
+  const [activeSection, setActiveSection] = useState<string>(pageChapter?.sectionId ?? "home");
   const { isDark, toggle } = useTheme();
 
   useEffect(() => {
@@ -84,28 +88,33 @@ export function Navigation() {
       <nav className="container mx-auto px-4 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="#home" aria-label="Davor Mulalić — back to top" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <DMLogo size={36} />
-          </a>
+          {pathname === "/" ? (
+            <a href="#home" aria-label="Davor Mulalić — back to top" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <DMLogo size={36} />
+            </a>
+          ) : (
+            <Link to="/" aria-label="Davor Mulalić — home page" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <DMLogo size={36} />
+            </Link>
+          )}
 
           {/* Desktop Navigation */}
           {/* 11 chapters since 2026-12-13: the full menu needs ≥ 1280 px; below that the menu button. */}
           <div className="hidden xl:flex items-center gap-4 2xl:gap-8">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
+            {CHAPTERS.map((chapter) => {
+              const isActive = activeSection === chapter.sectionId;
               return (
-                <a
-                  key={item.href}
-                  href={item.href}
+                <ChapterLink
+                  key={chapter.sectionId}
+                  chapter={chapter}
                   className={`whitespace-nowrap text-sm font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400"
                       : "text-muted-foreground hover:text-primary"
                   }`}
                 >
-                  {item.label}
-                </a>
+                  {chapter.navLabel}
+                </ChapterLink>
               );
             })}
           </div>
@@ -144,13 +153,12 @@ export function Navigation() {
             className="xl:hidden bg-card border-t border-border"
           >
             <div className="py-4 space-y-2">
-              {navItems.map((item) => {
-                const sectionId = item.href.replace("#", "");
-                const isActive = activeSection === sectionId;
+              {CHAPTERS.map((chapter) => {
+                const isActive = activeSection === chapter.sectionId;
                 return (
-                  <a
-                    key={item.href}
-                    href={item.href}
+                  <ChapterLink
+                    key={chapter.sectionId}
+                    chapter={chapter}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`block px-4 py-2 rounded-lg transition-colors duration-200 ${
                       isActive
@@ -158,8 +166,8 @@ export function Navigation() {
                         : "text-foreground hover:bg-muted"
                     }`}
                   >
-                    {item.label}
-                  </a>
+                    {chapter.navLabel}
+                  </ChapterLink>
                 );
               })}
               <div className="px-4 pt-4 border-t border-border mt-4 flex items-center gap-3">

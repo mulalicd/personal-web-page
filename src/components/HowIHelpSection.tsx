@@ -1,11 +1,17 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Calendar } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ConsultationDialog } from "@/components/ConsultationDialog";
 import { profile } from "@/content/profile";
+import { WORK_WITH_ME_PATH } from "@/constants";
 
-/** "How I can help" (mandate v4.2 §6.3): three advisory formats, no prices. */
+/**
+ * "How I can help" (mandate v4.2 §6.3): three advisory formats, no prices.
+ * Home-page teaser since the /work-with-me pilot (2026-12-14): heading, text,
+ * the three step titles, the booking CTA and a link to the full page.
+ */
 export function HowIHelpSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -29,31 +35,22 @@ export function HowIHelpSection() {
             <p className="text-muted-foreground max-w-3xl mx-auto">{text}</p>
           </div>
 
-          <ol className="grid md:grid-cols-3 gap-6 mb-12">
+          {/* Teaser (pilot 2026-12-14): step titles only; the full offer lives on its own page. */}
+          <ol className="flex flex-wrap justify-center gap-3 mb-10" aria-label="How I can help">
             {cards.map((card, index) => (
-              <li key={card.title} className="rounded-2xl border border-border bg-background p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+              <li
+                key={card.title}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground"
+              >
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                   {index + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">{card.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{card.text}</p>
+                {card.title}
               </li>
             ))}
           </ol>
 
-          {/* Industry strip: plain text, no links (mandate v4.2 §6.3). */}
-          <ul className="flex flex-wrap justify-center gap-2 mb-10" aria-label="Industries">
-            {profile.industries.map((industry) => (
-              <li
-                key={industry}
-                className="px-3 py-1.5 bg-background border border-border rounded-full text-sm text-muted-foreground"
-              >
-                {industry}
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             {/* Q4 (2026-12-13): the existing booking flow — request logged for the admin, then Zoho. */}
             <ConsultationDialog
               source="how_i_help"
@@ -64,6 +61,12 @@ export function HowIHelpSection() {
                 </Button>
               }
             />
+            <Button asChild size="lg" variant="outline" className="gap-2">
+              <Link to={WORK_WITH_ME_PATH}>
+                How I can help
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </motion.div>
       </div>

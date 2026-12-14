@@ -58,7 +58,7 @@ const colorMap = {
     top: "bg-accent/50",
     side: "from-accent/60 to-accent/40",
     glow: "shadow-[0_0_30px_hsl(var(--accent)/0.3)]",
-    text: "text-accent",
+    text: "text-[hsl(var(--accent-strong))]",
   },
   purple: {
     front: "from-[hsl(var(--accent-purple))]/90 to-[hsl(var(--accent-purple))]/70",
@@ -72,7 +72,7 @@ const colorMap = {
     top: "bg-[hsl(var(--accent-amber))]/50",
     side: "from-[hsl(var(--accent-amber))]/60 to-[hsl(var(--accent-amber))]/40",
     glow: "shadow-[0_0_30px_hsl(var(--accent-amber)/0.3)]",
-    text: "text-[hsl(var(--accent-amber))]",
+    text: "text-[hsl(var(--accent-amber-text))]",
   },
 };
 

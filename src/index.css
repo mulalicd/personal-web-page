@@ -1,3 +1,32 @@
+/* Metric-matched stand-ins while the web fonts load: local Arial scaled to the
+   same text width (measured in Chrome: Inter 400 = 106.8%, 500 = 107.9%,
+   600+ = 100.9%, Oswald 600 = 77.4% of Arial), so text keeps its line breaks
+   when the web font swaps in (no layout shift). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 106.8%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 500;
+  size-adjust: 107.9%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 800;
+  size-adjust: 100.9%;
+}
+@font-face {
+  font-family: "Oswald Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 600;
+  size-adjust: 77.4%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -206,12 +235,24 @@
   --rarity-rare: 210 82% 50%;
   /* Accent for small text on light backgrounds (the brand accent is too light for AA). */
   --accent-strong: 160 70% 26%;
+  /* Text versions of amber and the rarity colours: the base tones fail AA as text on white
+     (axe 2026-12-14: amber 2.13:1, rare 3.97:1). Same hues, darker on the light theme only. */
+  --accent-amber-text: 32 95% 31%;
+  --rarity-legendary-text: 32 95% 31%;
+  --rarity-epic-text: 258 72% 50%;
+  --rarity-rare-text: 210 82% 40%;
+  /* Poster crimson (#e0173f): second headline line of the poster cards, photon flow. */
+  --crimson: 348 81% 48%;
 }
 .dark {
   --rarity-legendary: 40 95% 58%;
   --rarity-epic: 258 80% 68%;
   --rarity-rare: 210 90% 62%;
   --accent-strong: 160 64% 55%;
+  --accent-amber-text: 38 92% 55%;
+  --rarity-legendary-text: 40 95% 58%;
+  --rarity-epic-text: 258 80% 68%;
+  --rarity-rare-text: 210 90% 62%;
 }
 
 @layer utilities {

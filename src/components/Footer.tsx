@@ -4,6 +4,7 @@ import { DMLogo } from "@/components/DMLogo";
 import { forwardRef } from "react";
 import { profile } from "@/content/profile";
 import { CHAPTERS } from "@/content/campaign";
+import { ChapterLink } from "@/components/ChapterLink";
 
 // Forward ref button for DialogTrigger compatibility
 const CVButton = forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
@@ -21,10 +22,7 @@ const CVButton = forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLBu
 );
 CVButton.displayName = "CVButton";
 
-const footerLinks = CHAPTERS.filter((chapter) => chapter.number > 0).map((chapter) => ({
-  label: chapter.navLabel,
-  href: `#${chapter.sectionId}`,
-}));
+const footerChapters = CHAPTERS.filter((chapter) => chapter.number > 0);
 
 export function Footer() {
   return (
@@ -41,14 +39,14 @@ export function Footer() {
 
         {/* Navigation Links */}
         <div className="flex flex-wrap justify-center gap-6 mb-8">
-          {footerLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+          {footerChapters.map((chapter) => (
+            <ChapterLink
+              key={chapter.sectionId}
+              chapter={chapter}
               className="text-background/70 dark:text-muted-foreground hover:text-background dark:hover:text-foreground transition-colors text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-foreground dark:focus-visible:ring-offset-card"
             >
-              {link.label}
-            </a>
+              {chapter.navLabel}
+            </ChapterLink>
           ))}
         </div>
 

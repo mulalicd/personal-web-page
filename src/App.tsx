@@ -7,6 +7,10 @@ import { lazy, Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import Index from "./pages/Index";
+// Eager (not lazy): a lazy chunk added a request hop before its LCP text (pilot 2026-12-14).
+// Its three.js background stays lazy, so the home bundle grows by ~3 kB gzip only.
+import WorkWithMe from "./pages/WorkWithMe";
+import { WORK_WITH_ME_PATH } from "@/constants";
 import NotFound from "./pages/NotFound";
 
 // Secondary routes are lazy loaded so they never weigh down the public homepage bundle.
@@ -37,6 +41,7 @@ const App = () => (
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/cv-status" element={<CVStatus />} />
+              <Route path={WORK_WITH_ME_PATH} element={<WorkWithMe />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

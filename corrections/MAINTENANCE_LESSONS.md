@@ -235,3 +235,24 @@
   supabase/client.ts.
 - 2026-12-13 release: 801e5d5 live, Vercel success; live checks: 0 'Available now'/'€16M' in HTML and bundle, 4 views screenshotted, 0 console errors on production (desktop/mobile, light/dark). chat-assistant redeploy left to the Director.
 - 2026-12-14 Director redeployed chat-assistant (correct account, qixpdeqjrkvfurqhzvtc linked); live POST answered with the new Monthly reporting / Library subtitles (HTTP 200, streamed).
+
+### 2026-12-14 — /work-with-me (branch work-with-me; pilot kept on work-with-me-pilot)
+- RULE VIOLATION (mine, C-13): earlier "axe 0, light theme" on the home page
+  was measured in the hidden in-app browser pane, where counters and trophy
+  backs never finished rendering. Headless Chrome found real contrast
+  failures that are also on production (amber "500+" 2.13:1, trophy
+  "Source ·" 3.97:1, green "34+" on phones). → Run axe only in a headless
+  Chrome that scrolls every section; never trust axe from a hidden pane.
+- `active` is a reserved word in GLSL (pilot shader failed silently). The CDP
+  script logged only Log/exception events → also capture console.error.
+- Lighthouse mobile: a three.js background started on idle pushed LCP from
+  ~1 s to ~9 s (the web-font repaint of the LCP text landed after the scene
+  build). Start it after load + document.fonts.ready + delay. A lazy route
+  chunk added another hop before the LCP text → the page is imported eagerly,
+  only the three.js part stays lazy.
+- Course correction by the Director: three generated variants replaced by
+  the Director's own design lab (Variant 2). Build from the owner's design
+  when one exists.
+- No ffmpeg: recordings = CDP screencast frames replayed into a canvas and
+  recorded with MediaRecorder (WebM). Pause proof = count WebGL draw calls,
+  not requestAnimationFrame calls.

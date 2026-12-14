@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
         // Condensed display face, only for the poster-style spotlight card (pilot 2026-12-13).
-        condensed: ['Oswald', 'Arial Narrow', 'sans-serif'],
+        condensed: ['Oswald', 'Oswald Fallback', 'Arial Narrow', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

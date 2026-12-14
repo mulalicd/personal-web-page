@@ -16,18 +16,11 @@ import { ChatBot } from "@/components/ChatBot";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { useSectionTracking } from "@/hooks/useSectionTracking";
 import { useEffect } from "react";
-import { CampaignProvider, useCampaign } from "@/hooks/useCampaign";
+import { useLocation } from "react-router-dom";
+import { CampaignProvider } from "@/hooks/useCampaign";
+import { EffectsClass } from "@/components/campaign/EffectsClass";
 import { CampaignHud } from "@/components/campaign/CampaignHud";
 import { CompletionCelebration } from "@/components/campaign/CompletionCelebration";
-
-/** Mirrors the "Reduce effects" switch onto <html> so CSS effects can react. */
-function EffectsClass() {
-  const { effectsEnabled } = useCampaign();
-  useEffect(() => {
-    document.documentElement.classList.toggle("fx-reduced", !effectsEnabled);
-  }, [effectsEnabled]);
-  return null;
-}
 
 const Index = () => (
   <CampaignProvider>
@@ -36,8 +29,20 @@ const Index = () => (
   </CampaignProvider>
 );
 
+/** Arriving from another page via "/#section": scroll there once the sections exist. */
+function useScrollToHash() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 50);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
+}
+
 const IndexContent = () => {
   useSectionTracking();
+  useScrollToHash();
   return (
     <div className="min-h-screen relative">
       {/* Accessibility: skip directly to main content for keyboard / screen-reader users */}

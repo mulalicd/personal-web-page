@@ -116,7 +116,7 @@ export function PosterCard({
         >
           <span className="block text-white">{headline[0]}</span>
           {/* Crimson: ≥ 3:1 on the near-black base — enough for text this large (WCAG AA). */}
-          {headline[1] && <span className="block text-[#e0173f]">{headline[1]}</span>}
+          {headline[1] && <span className="block text-[hsl(var(--crimson))]">{headline[1]}</span>}
         </p>
         <p className="mt-[3cqw] max-w-[90%] text-[length:max(0.75rem,3.6cqw)] leading-snug text-white/90 line-clamp-3">
           {subtitle}

@@ -7,6 +7,7 @@
  * became chapters 2 and 3 (Director decision Q5, 2026-12-13); their titles
  * "The Builder" / "The Offer" are ACA proposals awaiting the Director's approval.
  */
+import { WORK_WITH_ME_PATH } from "@/constants";
 
 export interface Chapter {
   /** `id` of the <section> element. */
@@ -16,13 +17,15 @@ export interface Chapter {
   /** 0 = prologue, then 1…10. */
   number: number;
   title: string;
+  /** Own page the menu links to instead of the home section (the section stays as a teaser). */
+  page?: string;
 }
 
 export const CHAPTERS: readonly Chapter[] = [
   { sectionId: "home", navLabel: "Home", number: 0, title: "Prologue" },
   { sectionId: "about", navLabel: "About", number: 1, title: "The Leader" },
   { sectionId: "ai-at-work", navLabel: "AI at work", number: 2, title: "The Builder" },
-  { sectionId: "how-i-help", navLabel: "How I help", number: 3, title: "The Offer" },
+  { sectionId: "how-i-help", navLabel: "How I help", number: 3, title: "The Offer", page: WORK_WITH_ME_PATH },
   { sectionId: "experience", navLabel: "Experience", number: 4, title: "The Campaign" },
   { sectionId: "books", navLabel: "Books", number: 5, title: "The Author" },
   { sectionId: "aisbp", navLabel: "AISBP", number: 6, title: "The System" },

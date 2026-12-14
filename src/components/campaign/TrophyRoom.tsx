@@ -72,7 +72,7 @@ function TrophyCard({ trophy, index }: { trophy: Trophy; index: number }) {
           <div className="flex items-start justify-between">
             <span
               className="rounded-full px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.18em]"
-              style={{ color: `hsl(var(${rarity.token}))`, backgroundColor: `hsl(var(${rarity.token}) / 0.12)` }}
+              style={{ color: `hsl(var(${rarity.token}-text))`, backgroundColor: `hsl(var(${rarity.token}) / 0.12)` }}
             >
               {rarity.label}
             </span>
@@ -80,7 +80,7 @@ function TrophyCard({ trophy, index }: { trophy: Trophy; index: number }) {
           </div>
           <div className="mt-2 flex items-center gap-3">
             <span className={`${legendary ? "text-4xl" : "text-3xl"} leading-none`} aria-hidden="true">{trophy.icon}</span>
-            <span className={`${legendary ? "text-3xl" : "text-2xl"} font-extrabold`} style={{ color: `hsl(var(${rarity.token}))` }}>
+            <span className={`${legendary ? "text-3xl" : "text-2xl"} font-extrabold`} style={{ color: `hsl(var(${rarity.token}-text))` }}>
               {trophy.headline}
             </span>
           </div>
@@ -90,7 +90,7 @@ function TrophyCard({ trophy, index }: { trophy: Trophy; index: number }) {
 
         {/* Back */}
         <div className={`${faceBase} [transform:rotateY(180deg)]`}>
-          <p className="text-[0.625rem] font-bold uppercase tracking-[0.18em]" style={{ color: `hsl(var(${rarity.token}))` }}>
+          <p className="text-[0.625rem] font-bold uppercase tracking-[0.18em]" style={{ color: `hsl(var(${rarity.token}-text))` }}>
             Source · {trophy.period}
           </p>
           <p className="mt-1 text-xs font-semibold leading-snug text-foreground">{trophy.source}</p>
