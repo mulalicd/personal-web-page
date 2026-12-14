@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import awardCeremony from "@/assets/award-ceremony.webp";
 import awardSpeech from "@/assets/speaking-event.webp";
 import ImageLightbox from "./ImageLightbox";
-import { MetricBarGroup } from "@/components/MetricBar3D";
+import { StatCards } from "@/components/StatCards";
 import { profile } from "@/content/profile";
 import type { GalleryEntry } from "@/types";
 import { TrophyRoom } from "@/components/campaign/TrophyRoom";
@@ -89,9 +89,7 @@ export function AboutSection() {
               transition={{ delay: 0.3 }}
               className="space-y-6"
             >
-              <div className="bg-card/60 backdrop-blur-sm rounded-2xl border border-border/50 p-6 shadow-lg">
-                <MetricBarGroup metrics={profile.aboutMetrics} />
-              </div>
+              <StatCards metrics={profile.aboutMetrics} />
 
               <div className="grid grid-cols-2 gap-3">
                 {galleryImages.map((image, index) => (

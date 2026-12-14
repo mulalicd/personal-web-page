@@ -83,11 +83,11 @@ export const profile: Profile = {
 
   // Director decision 2026-09-26: 500+ = professionals led across the whole career (kept: a real value).
   // Mandate v4.2 §6.5: "Operating Income" and "Revenue Boost" replaced.
+  // Director 2026-12-14 (option 1): only the figures the hero chart does not
+  // show; 25+ years and 35+ apps live in heroMetrics (no second chart).
   aboutMetrics: [
-    { value: "25+", label: "Years Experience", barPercentage: 85, color: "primary" },
-    { value: "35+", label: "Live web apps built", barPercentage: 95, color: "accent" },
-    { value: "€3M → €12M", label: "Microfinance portfolio", barPercentage: 90, color: "purple" },
-    { value: "500+", label: "Professionals Led (career)", barPercentage: 70, color: "amber" },
+    { value: "€3M → €12M", label: "Microfinance portfolio", color: "purple" },
+    { value: "500+", label: "Professionals Led (career)", color: "amber" },
   ],
 
   competencies: [

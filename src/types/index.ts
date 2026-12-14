@@ -15,11 +15,15 @@ export interface Metric {
 /** Visual accent used by metric bars and award cards. */
 export type AccentColor = "primary" | "accent" | "purple" | "amber";
 
+/** A figure with its accent colour (About-section stat cards). */
+export interface AccentMetric extends Metric {
+  color: AccentColor;
+}
+
 /** Headline metric shown as an animated 3D bar. */
-export interface HeadlineMetric extends Metric {
+export interface HeadlineMetric extends AccentMetric {
   /** Bar height, 0–100. Purely visual; the number shown is `value`. */
   barPercentage: number;
-  color: AccentColor;
 }
 
 /** Career era used by the hero "Executive Presence" orbits (Director decision 2026-09-26). */
@@ -230,7 +234,7 @@ export interface Profile {
   heroMetrics: HeadlineMetric[];
   careerEras: CareerEra[];
   aboutParagraphs: string[];
-  aboutMetrics: HeadlineMetric[];
+  aboutMetrics: AccentMetric[];
   competencies: string[];
   education: EducationEntry[];
   trophies: Trophy[];

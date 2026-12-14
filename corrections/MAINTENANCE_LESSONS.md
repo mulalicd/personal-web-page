@@ -276,3 +276,11 @@
   v1.6, from this project) recurred twice in December (hidden-pane image
   "broken" report 12-13, hidden-pane axe false pass 12-14). An E-12 bullet is
   not enough — proposed as a C-13 / automation change in KRAJ.
+
+### 2026-12-14 — Same bar chart twice on the home page (Director catch)
+- The hero chart (added 2026-12-13, Operator positioning v4) and the About
+  chart (Sprint 01) used the same component, same colour order, and shared
+  25+ and 35+. Nobody compared the new section with the existing ones.
+  → When adding a visual, screenshot it next to every existing instance of
+  the same component on the page. Fix (option 1): About shows only its two
+  unique figures as stat cards (shared ACCENT_TEXT/ACCENT_BG tokens).

@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
 import type { HeadlineMetric } from "@/types";
+import { ACCENT_TEXT } from "@/lib/accentColors";
 import { parseMetric } from "@/lib/metrics";
 
 function useAnimatedCounter(
@@ -51,28 +52,28 @@ const colorMap = {
     top: "bg-primary/50",
     side: "from-primary/60 to-primary/40",
     glow: "shadow-[0_0_30px_hsl(var(--primary)/0.3)]",
-    text: "text-primary",
+    text: ACCENT_TEXT.primary,
   },
   accent: {
     front: "from-accent/90 to-accent/70",
     top: "bg-accent/50",
     side: "from-accent/60 to-accent/40",
     glow: "shadow-[0_0_30px_hsl(var(--accent)/0.3)]",
-    text: "text-[hsl(var(--accent-strong))]",
+    text: ACCENT_TEXT.accent,
   },
   purple: {
     front: "from-[hsl(var(--accent-purple))]/90 to-[hsl(var(--accent-purple))]/70",
     top: "bg-[hsl(var(--accent-purple))]/50",
     side: "from-[hsl(var(--accent-purple))]/60 to-[hsl(var(--accent-purple))]/40",
     glow: "shadow-[0_0_30px_hsl(var(--accent-purple)/0.3)]",
-    text: "text-[hsl(var(--accent-purple))]",
+    text: ACCENT_TEXT.purple,
   },
   amber: {
     front: "from-[hsl(var(--accent-amber))]/90 to-[hsl(var(--accent-amber))]/70",
     top: "bg-[hsl(var(--accent-amber))]/50",
     side: "from-[hsl(var(--accent-amber))]/60 to-[hsl(var(--accent-amber))]/40",
     glow: "shadow-[0_0_30px_hsl(var(--accent-amber)/0.3)]",
-    text: "text-[hsl(var(--accent-amber-text))]",
+    text: ACCENT_TEXT.amber,
   },
 };
 
