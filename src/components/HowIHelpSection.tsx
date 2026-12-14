@@ -1,75 +1,44 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { ConsultationDialog } from "@/components/ConsultationDialog";
-import { profile } from "@/content/profile";
+import { HowIHelpLayout, OFFER_GLOW } from "@/components/work-with-me/HowIHelpLayout";
 import { WORK_WITH_ME_PATH } from "@/constants";
 
 /**
  * "How I can help" (mandate v4.2 §6.3): three advisory formats, no prices.
- * Home-page teaser since the /work-with-me pilot (2026-12-14): heading, text,
- * the three step titles, the booking CTA and a link to the full page.
+ * Home-page section: the same layout and look as the /work-with-me page
+ * (Director 2026-12-14, option 1), without the animated background, plus a
+ * link to the page.
  */
 export function HowIHelpSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { heading, text, cards, cta } = profile.howIHelp;
 
   return (
-    <section id="how-i-help" className="py-20 lg:py-32 bg-card">
-      <div className="container mx-auto px-4 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="max-w-6xl xl:max-w-none mx-auto"
-        >
-          <div className="text-center mb-14">
-            <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+    <section id="how-i-help" className="relative isolate overflow-hidden bg-background py-20 lg:py-28">
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${OFFER_GLOW}`} />
+      <motion.div
+        ref={ref}
+        initial={{ opacity: 0, y: 40 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="container mx-auto px-4 lg:px-8"
+      >
+        <HowIHelpLayout
+          variant="teaser"
+          ctaSource="how_i_help"
+          ctaExtra={
+            <Link
+              to={WORK_WITH_ME_PATH}
+              className="group inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
               How I can help
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{heading}</h2>
-            <p className="text-muted-foreground max-w-3xl mx-auto">{text}</p>
-          </div>
-
-          {/* Teaser (pilot 2026-12-14): step titles only; the full offer lives on its own page. */}
-          <ol className="flex flex-wrap justify-center gap-3 mb-10" aria-label="How I can help">
-            {cards.map((card, index) => (
-              <li
-                key={card.title}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground"
-              >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                  {index + 1}
-                </span>
-                {card.title}
-              </li>
-            ))}
-          </ol>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {/* Q4 (2026-12-13): the existing booking flow — request logged for the admin, then Zoho. */}
-            <ConsultationDialog
-              source="how_i_help"
-              trigger={
-                <Button size="lg" className="gap-2">
-                  <Calendar className="w-4 h-4" aria-hidden="true" />
-                  {cta}
-                </Button>
-              }
-            />
-            <Button asChild size="lg" variant="outline" className="gap-2">
-              <Link to={WORK_WITH_ME_PATH}>
-                How I can help
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </motion.div>
-      </div>
+              <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          }
+        />
+      </motion.div>
     </section>
   );
 }

@@ -256,3 +256,9 @@
 - No ffmpeg: recordings = CDP screencast frames replayed into a canvas and
   recorded with MediaRecorder (WebM). Pause proof = count WebGL draw calls,
   not requestAnimationFrame calls.
+
+### 2026-12-14 — Home teaser looked unlike the page (Director correction)
+- I styled the home "teaser" in the home page's style while the menu link
+  opened the new page in the lab style: the same offer in two designs.
+  → When one offer appears in two places, render it from ONE shared
+  component; a teaser is a smaller version of the same look, not a new design.

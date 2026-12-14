@@ -85,6 +85,7 @@ anything not approved — ask first (Director instruction, 2026-09-26).
 | 2026-12-13 | "Built with" | Only tools verifiable in the repo, the live app or its data; if not verifiable, the line is omitted. Never guessed |
 | 2026-12-13 | Poster rollout | Stage A (template + AISBP, BGT, one portfolio card) first; Stage B (all cards) only after approval |
 | 2026-12-14 | Work-with-me page | "How I can help" gets its own page `/work-with-me`, built from the design lab `lab.html` **Variant 2 "Photon flow" only** (other variants dropped). Linked from the menu and footer; the home section stays as a short teaser (heading, text, step titles, CTA, link). Texts unchanged, data from profile.ts, booking via the existing flow (Q4) |
+| 2026-12-14 | Home "How I can help" section | Same look as /work-with-me (Director: option 1): one shared layout component — hero, industries, 3 step cards, CTA — static (no animation on home), plus a link to the page. Replaces the short pill teaser |
 | 2026-12-14 | Work-with-me layout | Desktop/laptop ≥ 1280×720: hero, intro, 3 steps, 10 industries and CTA in one viewport, no vertical scroll. Phones: compact stacked layout with a short scroll (text stays legible) |
 | 2026-12-14 | Work-with-me animation | three.js photon flow (industries → steps → call): still frame under prefers-reduced-motion / "Reduce effects", pauses off-screen and in hidden tabs, fewer photons on phones, starts after load + font swap. No bloom post-processing (replaced by a halo layer); no new dependencies |
 

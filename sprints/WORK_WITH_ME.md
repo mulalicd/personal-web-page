@@ -58,3 +58,10 @@ Director approved; main 3c982d9 pushed, live on https://mulalic.ai-studio.wiki/w
 within ~40 s. Verified live: axe 0 on `/` and `/work-with-me` (light/dark, 1280×720 and
 390×844); no scroll at 1280×720 and 1920×1080; animation 0 draws off-screen and in a hidden
 tab; console clean; CTA opens "Book a Consultation"; menu links to the page.
+
+## Follow-up: home section matches the page (2026-12-14, Director: option 1)
+Director: the menu link and the home section looked like two different designs. The home
+section now renders the same `HowIHelpLayout` as the page (hero, industries, steps, CTA,
+link "How I can help →"), without the photon flow. One component, so the two cannot drift.
+Checks (local build): axe 0 on `/` and `/work-with-me`, light/dark, 1280×720 and 390×844;
+page still one screen at 1280×720 and 1920×1080; home Lighthouse mobile 63–64 (unchanged).
