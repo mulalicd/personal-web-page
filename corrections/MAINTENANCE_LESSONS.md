@@ -262,3 +262,17 @@
   opened the new page in the lab style: the same offer in two designs.
   → When one offer appears in two places, render it from ONE shared
   component; a teaser is a smaller version of the same look, not a new design.
+
+### 2026-12-14 — KRAJ review: E-15 violated on /work-with-me (found by me)
+- RULE VIOLATION (E-15 rule 1): every Lighthouse number reported for
+  /work-with-me (home 53 → 64, page 90, CLS 0.198 → 0.007) was measured on
+  the local `vite preview` build (127.0.0.1:4173), not on HTTPS production,
+  and page/home runs were batched, not interleaved. The rule exists since
+  v1.6 and came from THIS project. The numbers are indicative only; they
+  were reported to the Director as results. → Before reporting any speed
+  figure, re-read E-15; measure production before AND after (or the HTTPS
+  preview vs production, interleaved).
+- Also found while reviewing: the "test tooling that lies" gotcha (E-12,
+  v1.6, from this project) recurred twice in December (hidden-pane image
+  "broken" report 12-13, hidden-pane axe false pass 12-14). An E-12 bullet is
+  not enough — proposed as a C-13 / automation change in KRAJ.
