@@ -65,3 +65,6 @@ section now renders the same `HowIHelpLayout` as the page (hero, industries, ste
 link "How I can help →"), without the photon flow. One component, so the two cannot drift.
 Checks (local build): axe 0 on `/` and `/work-with-me`, light/dark, 1280×720 and 390×844;
 page still one screen at 1280×720 and 1920×1080; home Lighthouse mobile 63–64 (unchanged).
+Production: Director approved; main 6899151 pushed and live. Verified live: home section in
+the page layout (screenshot), axe 0 on `/` and `/work-with-me` (light/dark, 1280×720 and
+390×844), console clean, animation paused off-screen and in hidden tabs.
