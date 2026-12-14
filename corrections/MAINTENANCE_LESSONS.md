@@ -291,3 +291,10 @@
   to the Owner", matching the Xylon line. Recorded in CONSTITUTION P-3.
   → A title change is shown to the Director as the rendered card, not only
   as a table row in a sprint note.
+
+### 2026-12-14 — About figures removed entirely (Director)
+- The stat cards (option 1) were still read as "the second chart"; the
+  Director's screenshot also showed the old cached bars. Director: delete the
+  lower chart completely. About now shows no figures; aboutMetrics stays only
+  as chatbot knowledge. → When the owner says "remove", offer removal as an
+  option instead of only redesigns.

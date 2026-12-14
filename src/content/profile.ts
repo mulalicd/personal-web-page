@@ -83,8 +83,8 @@ export const profile: Profile = {
 
   // Director decision 2026-09-26: 500+ = professionals led across the whole career (kept: a real value).
   // Mandate v4.2 §6.5: "Operating Income" and "Revenue Boost" replaced.
-  // Director 2026-12-14 (option 1): only the figures the hero chart does not
-  // show; 25+ years and 35+ apps live in heroMetrics (no second chart).
+  // Director 2026-12-14: no figures are rendered in About any more (no second
+  // chart, no cards). Kept only as chatbot knowledge (knowledge.ts).
   aboutMetrics: [
     { value: "€3M → €12M", label: "Microfinance portfolio", color: "purple" },
     { value: "500+", label: "Professionals Led (career)", color: "amber" },
