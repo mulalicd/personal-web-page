@@ -489,7 +489,8 @@ export const profile: Profile = {
       technologies: ["ERP Systems", "ISO", "FSC", "PEFC", "LEAN"],
     },
     {
-      title: "CEO / COO — Assistant General Manager to the Owner & Business Development Director",
+      // Director correction 2026-12-14: "& Business Development Director" removed.
+      title: "CEO / COO — Assistant General Manager to the Owner",
       organization: "D.I.K. International Limited",
       location: "Nigeria — Abuja HQ, Warri, Port Harcourt, Calabar",
       period: "Jan 2013 – Apr 2015",

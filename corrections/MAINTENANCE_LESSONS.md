@@ -284,3 +284,10 @@
   → When adding a visual, screenshot it next to every existing instance of
   the same component on the page. Fix (option 1): About shows only its two
   unique figures as stat cards (shared ACCENT_TEXT/ACCENT_BG tokens).
+
+### 2026-12-14 — D.I.K. title corrected by the Director
+- Mandate v4 (2026-12-13) set "… to the Owner & Business Development
+  Director"; the Director now wants "CEO / COO — Assistant General Manager
+  to the Owner", matching the Xylon line. Recorded in CONSTITUTION P-3.
+  → A title change is shown to the Director as the rendered card, not only
+  as a table row in a sprint note.
