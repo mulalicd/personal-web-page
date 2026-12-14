@@ -52,3 +52,9 @@ load. Measured effect (Lighthouse mobile, 5 runs, local build): /work-with-me CL
 - Console: no errors (only the local 404 for `/_vercel/insights`).
 - Lighthouse mobile performance, median of 5: home before (main) 53 → after 64;
   /work-with-me 90 (LCP 1.2 s, CLS 0.007).
+
+## Production (2026-12-14)
+Director approved; main 3c982d9 pushed, live on https://mulalic.ai-studio.wiki/work-with-me
+within ~40 s. Verified live: axe 0 on `/` and `/work-with-me` (light/dark, 1280×720 and
+390×844); no scroll at 1280×720 and 1920×1080; animation 0 draws off-screen and in a hidden
+tab; console clean; CTA opens "Book a Consultation"; menu links to the page.
