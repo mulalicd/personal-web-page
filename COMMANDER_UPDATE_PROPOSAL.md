@@ -8,8 +8,9 @@ Commander version in use: v1.10.1
 Proposed new version: **v1.11.0** (no new rules; two severity changes; one DL;
 learned-from additions; one automation candidate)
 
-**Status: AWAITING DIRECTOR APPROVAL** — nothing in the Commander repo is
-touched before "odobri" (M-22 Step 4). The previous proposal (v1.6, executed)
+**Status: APPROVED ("odobri", 2026-12-14) and EXECUTED** — Commander commit
+`a79ace7`, tag `v1.11.0`, AUDIT-014, CI drift check green. The automation
+candidate was not part of the approval. This project is pinned to v1.11.0. The previous proposal (v1.6, executed)
 is in git history, commit `00b271b`.
 
 Evidence base: `corrections/MAINTENANCE_LESSONS.md` (entries 2026-11-20 →
